@@ -1,0 +1,67 @@
+table Dim_Product
+	lineageTag: c1a751dc-4ac3-4f9e-8284-11902d8867db
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: b3dac302-7b44-41e6-95c2-b1657546517e
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column SKU
+		dataType: string
+		lineageTag: 4b5c2761-5776-47e9-af4e-41455792baae
+		summarizeBy: none
+		sourceColumn: SKU
+
+	column 'Item Name'
+		dataType: string
+		lineageTag: a80c6d6a-e694-40c6-a1b2-83c4b49ea2f3
+		summarizeBy: none
+		sourceColumn: Item Name
+
+	column CategoryKey
+		dataType: int64
+		isHidden
+		lineageTag: 6f9ab245-093d-4bfe-953a-ca705d499811
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+	column Category
+		dataType: string
+		lineageTag: 301a38af-f725-48c7-ba66-41811dd317b2
+		summarizeBy: none
+		sourceColumn: Category
+
+	column UnitPrice
+		dataType: int64
+		formatString: \$#,0
+		lineageTag: 39486b82-9b2e-45bc-bf3e-590d5908c892
+		summarizeBy: none
+		sourceColumn: UnitPrice
+
+	column CustomerRating
+		dataType: double
+		formatString: 0.0
+		lineageTag: e12b70ee-c225-40fc-9132-75cffd25db45
+		summarizeBy: average
+		sourceColumn: CustomerRating
+
+	column IsFeaturedSKU
+		dataType: int64
+		isHidden
+		lineageTag: ac1e8670-e5ff-47ba-9596-6db4f2c37a77
+		summarizeBy: none
+		sourceColumn: IsFeaturedSKU
+
+	partition Dim_Product = m
+		mode: import
+		source =
+				let
+				    // Source data derived from portfolio sampleDashboard (Dim_Product.csv)
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("fZTdb9owFMX/las8VJsEE58tfSTAlg3oWKHtpKoPxrmQKxwbXTvd+O8nGxYiPvoS6STRz9fH5/j1NWo2mlEtmo+f6qNJfS8eDFmsD4SWqBTpNbwQo0JrIUGRbjOj0Ua1yP86UigdG03Sv7ltRLWo86UXPr7VPLxVhXsxRZkJTVIoGJjU08e4WxrBKXx6/BZ//gh8XwG3q2AvOmN4Uo7FC6UIU6PJGYahkZuLxGZjj7yLalHjgOxUkV7MDDuxVAgPz1OE+XwIzUX8Ia5XwXWruCBywQ4SkyMkxRIGRjs2SiFfRPb2xG6FeFslelEezIjXRpucJDwju+Du1BQWL5K7e/JtSW6VGUjG9YMIsx6xP1crkgiDTJAf159k2MgNjMnJDLVfqX30tHkAt6pgL2aMkiwZDSO7ZbTWQCyYrBMwFTIjjVfx3VOPW2UKAt6LZDTrw374PjHMCqYVIcOMzVVu69yPTpXrxZDW5EJm9TtK5+f3/K+8Q4bfk6vsxukptkuv+7P6XsyQV4Zz3zd4LLT2pZhnJpTM76m/3QpGdezBbWlwuzQ40LzoK1V/QeEyZBiYPC8cMvwQcoPujHfegnZpaQC2Q2OZtIFFhpwLBQsWFEZMjEkJz5i98x13qkgvJrTO3B/0T897RwWxkJutkBto9SZnzLvuyQl1jomN63uR7FIWLni3IS0FI4ysRe1IKAvzsHu/doJCuQxuIEZRuJ1fq3sS284xtp7uxRBxCwuytkCYIcvChgxPhbViHRp8mf3f4ero7Srci9i4w5X4TE7kpGEAc+Qi90m6iu6cGt0tTYmn9b3ob7eKMIWhcAL6WqidI2khETpdGrM52NINM5iNhRuYYkrieEncV+itKt2L0V+UhaN3hPg73MD81wQecYWMPskDf7WFpny8wqHOb/8A", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"ProductKey" = _t, #"SKU" = _t, #"Item Name" = _t, #"CategoryKey" = _t, #"Category" = _t, #"UnitPrice" = _t, #"CustomerRating" = _t, #"IsFeaturedSKU" = _t]),
+				    ChangedTypes = Table.TransformColumnTypes(Source, {{"ProductKey", Int64.Type}, {"SKU", type text}, {"Item Name", type text}, {"CategoryKey", Int64.Type}, {"Category", type text}, {"UnitPrice", Int64.Type}, {"CustomerRating", type number}, {"IsFeaturedSKU", Int64.Type}})
+				in
+				    ChangedTypes
+

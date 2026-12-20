@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Multi_Dimensional_Slicers_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a609ef37-db09-4c8a-bde0-94cc2919ee42"
+  }
+}

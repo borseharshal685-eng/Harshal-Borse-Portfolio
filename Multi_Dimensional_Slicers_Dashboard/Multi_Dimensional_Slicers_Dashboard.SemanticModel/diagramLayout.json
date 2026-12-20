@@ -1,0 +1,88 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 40
+          },
+          "nodeIndex": "Dim_Date",
+          "size": {
+            "height": 240,
+            "width": 220
+          }
+        },
+        {
+          "location": {
+            "x": 420,
+            "y": 40
+          },
+          "nodeIndex": "Dim_Category",
+          "size": {
+            "height": 190,
+            "width": 220
+          }
+        },
+        {
+          "location": {
+            "x": 790,
+            "y": 40
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 260,
+            "width": 240
+          }
+        },
+        {
+          "location": {
+            "x": 410,
+            "y": 310
+          },
+          "nodeIndex": "Fact_Retail_Sales",
+          "size": {
+            "height": 290,
+            "width": 240
+          }
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 380
+          },
+          "nodeIndex": "Dim_Region",
+          "size": {
+            "height": 180,
+            "width": 220
+          }
+        },
+        {
+          "location": {
+            "x": 790,
+            "y": 380
+          },
+          "nodeIndex": "Dim_Product",
+          "size": {
+            "height": 240,
+            "width": 240
+          }
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

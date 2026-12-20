@@ -1,0 +1,75 @@
+table Dim_Date
+	lineageTag: 60560dfb-2017-4dbc-bcd2-5fc59b24aa57
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 99d662b6-73e8-427b-b9c9-caf0e7ec786f
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 8c008adf-e927-4d22-8457-492f7e6e5ebd
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: ce638840-48cb-4730-aeec-a1a9679582ab
+		summarizeBy: none
+		sourceColumn: Year
+
+	column MonthNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c0753c92-7d66-408e-b9ed-299db8f4cc62
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column Month
+		dataType: string
+		lineageTag: 301ca2c8-6b81-4ba7-a0af-676d699a2fb3
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthNumber
+
+	column Quarter
+		dataType: string
+		lineageTag: 19c54eb5-bd3b-47ae-9322-1b0d5bf7e75e
+		summarizeBy: none
+		sourceColumn: Quarter
+		sortByColumn: QuarterSort
+
+	column Period
+		dataType: string
+		lineageTag: 150dee9b-aa7a-4bf7-aac6-1c552957f459
+		summarizeBy: none
+		sourceColumn: Period
+		sortByColumn: QuarterSort
+
+	column QuarterSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a978a7e-0f3a-4aff-96d6-a8e4f62e2978
+		summarizeBy: none
+		sourceColumn: QuarterSort
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    // Source data derived from portfolio sampleDashboard (Dim_Date.csv)
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("jdJNC8IwDAbgvxJ62mCFtvtyx4F4KEwRj+JhjuJF5hib4L+XBA3Eg/SwkCX0oWzv+ayccZWxKqNGG6v5RWUKW9+PKlNHSwUS34+goevnlPaX7EM4JpwgcL4L1xgiZyIXBM67fo4hCiYKQeC8nYhwVCBppxk0+HVM6ZZMlEyUgijpFq8YomKiEgQ+fh1jiJqJWhA1EXc8nVOBxK930HAKU0rfiokNExtB4LxdbzFEw0QjCJyfwhRBWPMlrJHRwsVhWPB4QQWSw7CAhm0YUvplbHA87U88sd8/njEG59PKfNJiG4Z/xuUN", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"DateKey" = _t, #"Date" = _t, #"Year" = _t, #"MonthNumber" = _t, #"Month" = _t, #"Quarter" = _t, #"Period" = _t, #"QuarterSort" = _t]),
+				    ChangedTypes = Table.TransformColumnTypes(Source, {{"DateKey", Int64.Type}, {"Date", type date}, {"Year", Int64.Type}, {"MonthNumber", Int64.Type}, {"Month", type text}, {"Quarter", type text}, {"Period", type text}, {"QuarterSort", Int64.Type}})
+				in
+				    ChangedTypes
+

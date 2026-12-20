@@ -1,0 +1,16 @@
+relationship rel_Fact_DimDate
+	fromColumn: Fact_Retail_Sales.DateKey
+	toColumn: Dim_Date.DateKey
+
+relationship rel_Fact_DimCategory
+	fromColumn: Fact_Retail_Sales.CategoryKey
+	toColumn: Dim_Category.CategoryKey
+
+relationship rel_Fact_DimRegion
+	fromColumn: Fact_Retail_Sales.RegionKey
+	toColumn: Dim_Region.RegionKey
+
+relationship rel_Fact_DimProduct
+	fromColumn: Fact_Retail_Sales.ProductKey
+	toColumn: Dim_Product.ProductKey
+

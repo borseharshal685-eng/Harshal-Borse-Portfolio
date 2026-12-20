@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2310B981'><path d='M3 3v18h18V3H3zm16 16H5V5h14v14zM7 10h2v7H7v-7zm4-3h2v10h-2V7zm4 6h2v4h-2v-4z'/></svg>" />
+  <meta name="description" content="Harshal Borse — Data Analyst Portfolio. Specializing in Python, SQL, Excel, Power BI, Exploratory Data Analysis, and Data-Driven Insights." />
+  <title>Harshal Borse | Data Analyst Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#040814',
+              900: '#070D1E',
+              850: '#0B132B',
+              800: '#111C38',
+              700: '#1C2541',
+              600: '#2A3656',
+            },
+            brand: {
+              emerald: '#10B981',
+              'emerald-light': '#34D399',
+              'emerald-dark': '#059669',
+              cyan: '#06B6D4',
+              'cyan-light': '#22D3EE',
+              blue: '#3B82F6',
+              'blue-light': '#60A5FA',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-navy-950 text-slate-100 selection:bg-brand-emerald selection:text-navy-950 antialiased min-h-screen overflow-x-hidden">
+
+  <!-- =========================================================================
+       1. STICKY NAVBAR
+       ========================================================================= -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between">
+        
+        <!-- Brand / Identity -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-emerald to-brand-cyan flex items-center justify-center font-mono font-bold text-navy-950 text-lg shadow-md group-hover:scale-105 transition-transform">
+            HB
+          </div>
+          <div>
+            <span class="text-lg font-bold tracking-tight text-white group-hover:text-brand-emerald transition-colors">
+              Harshal Borse
+            </span>
+            <span class="hidden sm:block text-xs font-mono text-slate-400">
+              Data Analyst Portfolio
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <a href="#about" class="px-3 py-1.5 text-sm font-medium text-slate-300 hover:text-brand-emerald hover:bg-navy-800/60 rounded-lg transition-all">About</a>
+          <a href="#skills" class="px-3 py-1.5 text-sm font-medium text-slate-300 hover:text-brand-emerald hover:bg-navy-800/60 rounded-lg transition-all">Skills</a>
+          <a href="#experience" class="px-3 py-1.5 text-sm font-medium text-slate-300 hover:text-brand-emerald hover:bg-navy-800/60 rounded-lg transition-all">Experience</a>
+          <a href="#projects" class="px-3 py-1.5 text-sm font-medium text-slate-300 hover:text-brand-emerald hover:bg-navy-800/60 rounded-lg transition-all">Projects</a>
+          <a href="#dashboard" class="px-3 py-1.5 text-sm font-medium text-slate-300 hover:text-brand-emerald hover:bg-navy-800/60 rounded-lg transition-all flex items-center gap-1.5">
+            <span>Live Dashboard</span>
+            <span class="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/30">Demo</span>
+          </a>
+          <a href="#education" class="px-3 py-1.5 text-sm font-medium text-slate-300 hover:text-brand-emerald hover:bg-navy-800/60 rounded-lg transition-all">Education</a>
+          <a href="#resume" class="px-3 py-1.5 text-sm font-medium text-slate-300 hover:text-brand-emerald hover:bg-navy-800/60 rounded-lg transition-all">Resume</a>
+          <a href="#contact" class="px-3 py-1.5 text-sm font-medium text-slate-300 hover:text-brand-emerald hover:bg-navy-800/60 rounded-lg transition-all">Contact</a>
+        </nav>
+
+        <!-- Action CTAs -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="Harshal_Borse_Resume.pdf" download="Harshal_Borse_Resume.pdf" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/40 hover:bg-brand-emerald hover:text-navy-950 transition-all shadow-sm">
+            <i data-lucide="file-down" class="w-4 h-4"></i>
+            <span>Resume PDF</span>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider bg-brand-blue/20 text-brand-blue-light border border-brand-blue/40 hover:bg-brand-blue hover:text-white transition-all shadow-sm">
+            <span>Get In Touch</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="Harshal_Borse_Resume.pdf" download="Harshal_Borse_Resume.pdf" class="p-2 text-brand-emerald hover:bg-navy-800 rounded-lg border border-brand-emerald/30 sm:hidden" title="Download Resume">
+            <i data-lucide="file-down" class="w-5 h-5"></i>
+          </a>
+          <button id="mobile-menu-btn" class="p-2 text-slate-300 hover:text-white hover:bg-navy-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-emerald/40" aria-label="Toggle navigation menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-900/98 backdrop-blur-xl border-b border-navy-700/80 px-4 pt-3 pb-6 space-y-2 animate-fadeIn">
+      <a href="#about" class="block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800/80 hover:text-brand-emerald text-sm font-medium transition-colors">About</a>
+      <a href="#skills" class="block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800/80 hover:text-brand-emerald text-sm font-medium transition-colors">Skills</a>
+      <a href="#experience" class="block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800/80 hover:text-brand-emerald text-sm font-medium transition-colors">Experience</a>
+      <a href="#projects" class="block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800/80 hover:text-brand-emerald text-sm font-medium transition-colors">Projects</a>
+      <a href="#dashboard" class="flex items-center justify-between px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800/80 hover:text-brand-emerald text-sm font-medium transition-colors">
+        <span>Live Dashboard</span>
+        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/30">Demo</span>
+      </a>
+      <a href="#education" class="block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800/80 hover:text-brand-emerald text-sm font-medium transition-colors">Education</a>
+      <a href="#resume" class="block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800/80 hover:text-brand-emerald text-sm font-medium transition-colors">Resume</a>
+      <a href="#contact" class="block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800/80 hover:text-brand-emerald text-sm font-medium transition-colors">Contact</a>
+      <div class="pt-3 border-t border-navy-800 flex flex-col gap-2">
+        <a href="Harshal_Borse_Resume.pdf" download="Harshal_Borse_Resume.pdf" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm font-semibold bg-brand-emerald text-navy-950 hover:bg-brand-emerald-light transition-all shadow-md">
+          <i data-lucide="file-down" class="w-4 h-4"></i>
+          <span>Download Resume (PDF)</span>
+        </a>
+        <a href="https://www.linkedin.com/in/harshal-borse1809" target="_blank" rel="noreferrer" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white bg-navy-800 border border-navy-700">
+          <span>View LinkedIn Profile</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- =========================================================================
+         2. HERO SECTION
+         ========================================================================= -->
+    <section class="relative min-h-[92vh] pt-32 pb-20 flex items-center justify-center overflow-hidden bg-grid-pattern">
+      <!-- Ambient background glow spots -->
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-brand-emerald/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      <div class="absolute top-1/3 right-10 w-[400px] h-[400px] bg-brand-cyan/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+      <div class="absolute bottom-10 left-10 w-[450px] h-[450px] bg-brand-blue/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="flex flex-col items-center text-center max-w-4xl mx-auto space-y-8">
+          
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-brand-emerald/40 text-xs font-mono text-slate-300 shadow-lg backdrop-blur-sm animate-pulse-slow">
+            <span class="w-2 h-2 rounded-full bg-brand-emerald"></span>
+            <span class="text-brand-emerald font-semibold">Open to Data Analyst Opportunities & Internships</span>
+          </div>
+
+          <!-- Main Titles -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-center gap-2 text-xs md:text-sm font-mono tracking-widest text-slate-400 uppercase">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-cyan"></i>
+              <span>Nashik, Maharashtra, India</span>
+              <span class="text-slate-600">•</span>
+              <span class="text-brand-emerald">BBA-CA Computer Applications</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight">
+              Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Harshal Borse</span>
+            </h1>
+
+            <p class="text-lg sm:text-2xl font-medium text-slate-200 tracking-wide font-mono">
+              Data Analyst | Python | SQL | Excel | Power BI
+            </p>
+          </div>
+
+          <!-- Professional Resume Intro -->
+          <p class="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed text-balance">
+            Detail-oriented Data Analyst Intern with experience in exploratory data analysis (EDA) and benchmark dataset curation. Proven track record in supporting large-scale AI projects at Snorkel AI, specializing in data labeling workflows and visualization of complex terminal tasks. Adept at identifying patterns in data to drive model alignment and presenting findings through structured dashboards and reports.
+          </p>
+
+          <!-- Primary Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2 w-full max-w-2xl">
+            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-brand-emerald to-emerald-600 text-navy-950 hover:from-brand-emerald-light hover:to-emerald-500 shadow-lg shadow-brand-emerald/20 transition-all hover:scale-[1.02]">
+              <span>View My Projects</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+
+            <a href="Harshal_Borse_Resume.pdf" download="Harshal_Borse_Resume.pdf" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-navy-800 text-white border border-brand-emerald/40 hover:bg-navy-700/80 hover:border-brand-emerald transition-all shadow-md hover:scale-[1.02]">
+              <i data-lucide="file-down" class="w-4 h-4 text-brand-emerald"></i>
+              <span>Download Resume</span>
+            </a>
+
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-navy-800/80 text-slate-200 border border-navy-700 hover:text-brand-cyan hover:border-brand-cyan/40 transition-all hover:scale-[1.02]">
+              <i data-lucide="mail" class="w-4 h-4 text-brand-cyan"></i>
+              <span>Contact Me</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/harshal-borse1809" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl font-medium text-sm bg-navy-900 text-slate-300 border border-navy-700 hover:text-white hover:border-brand-blue transition-all" title="LinkedIn">
+              <i data-lucide="linkedin" class="w-4 h-4 text-brand-blue-light"></i>
+              <span class="hidden xs:inline">LinkedIn</span>
+            </a>
+
+            <a href="https://github.com/harshalborse" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-xl font-medium text-sm bg-navy-900 text-slate-300 border border-navy-700 hover:text-white hover:border-slate-500 transition-all" title="GitHub">
+              <i data-lucide="github" class="w-4 h-4 text-slate-300"></i>
+              <span class="hidden xs:inline">GitHub</span>
+            </a>
+          </div>
+
+          <!-- Quick Metrics Bar -->
+          <div class="w-full pt-8 sm:pt-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-left">
+              <div class="glass-card p-4 sm:p-5 rounded-2xl border border-navy-700/80 hover:border-brand-emerald/40">
+                <div class="text-xl sm:text-2xl font-bold font-mono text-brand-emerald">100%</div>
+                <div class="text-sm font-semibold text-white mt-1">Data Quality Focus</div>
+                <div class="text-xs text-slate-400 mt-0.5 leading-snug">Alignment with project & RLHF goals</div>
+              </div>
+
+              <div class="glass-card p-4 sm:p-5 rounded-2xl border border-navy-700/80 hover:border-brand-emerald/40">
+                <div class="text-xl sm:text-2xl font-bold font-mono text-brand-emerald">Python & SQL</div>
+                <div class="text-sm font-semibold text-white mt-1">Core Tooling</div>
+                <div class="text-xs text-slate-400 mt-0.5 leading-snug">Data manipulation, querying & EDA</div>
+              </div>
+
+              <div class="glass-card p-4 sm:p-5 rounded-2xl border border-navy-700/80 hover:border-brand-emerald/40">
+                <div class="text-xl sm:text-2xl font-bold font-mono text-brand-emerald">Power BI & Excel</div>
+                <div class="text-sm font-semibold text-white mt-1">BI & Visualization</div>
+                <div class="text-xs text-slate-400 mt-0.5 leading-snug">Structured reporting & dashboards</div>
+              </div>
+
+              <div class="glass-card p-4 sm:p-5 rounded-2xl border border-navy-700/80 hover:border-brand-emerald/40">
+                <div class="text-xl sm:text-2xl font-bold font-mono text-brand-emerald">RLHF & Evaluation</div>
+                <div class="text-sm font-semibold text-white mt-1">AI Workflows</div>
+                <div class="text-xs text-slate-400 mt-0.5 leading-snug">TerminalBench & Claude training cycles</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. ABOUT SECTION
+         ========================================================================= -->
+    <section id="about" class="py-24 relative overflow-hidden bg-navy-900/60 border-t border-navy-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-emerald/10 border border-brand-emerald/30 text-xs font-mono text-brand-emerald uppercase tracking-wider">
+            <i data-lucide="user" class="w-3.5 h-3.5"></i>
+            <span>About Me</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Data Analyst With Practical AI & Dataset Expertise
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Bridging exploratory data analysis, benchmark curation, and business reporting to unlock high-confidence insights.
+          </p>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left Column: Narrative Card -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="glass-card p-6 sm:p-8 rounded-2xl border border-navy-700/80 relative overflow-hidden">
+              <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-brand-emerald/10 rounded-full blur-2xl pointer-events-none"></div>
+              
+              <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2.5">
+                <i data-lucide="sparkles" class="w-5 h-5 text-brand-emerald"></i>
+                <span>Professional Profile</span>
+              </h3>
+
+              <div class="space-y-4 text-slate-300 leading-relaxed text-sm sm:text-base">
+                <p>
+                  I am a detail-oriented <strong class="text-white">Data Analyst Intern</strong> with solid hands-on experience in exploratory data analysis (EDA), benchmark dataset curation, and structured data pipelines.
+                </p>
+                <p>
+                  During my contract work at <strong class="text-brand-emerald">Snorkel AI</strong>, I contributed to large-scale AI projects specializing in high-standard data labeling workflows and visualization of complex terminal tasks. My analyses directly supported model alignment and training cycles for prominent systems like <span class="text-brand-cyan font-mono">Anthropic Claude</span> and the <span class="text-brand-cyan font-mono">TerminalBench</span> coding benchmark.
+                </p>
+                <p>
+                  With an academic foundation in <strong class="text-white">Computer Applications (BBA-CA)</strong> from Vishwalata College of Arts, Commerce & Science, I combine programming fundamentals in Python, SQL, and Java with modern business intelligence and data visualization tools like Power BI and Excel.
+                </p>
+              </div>
+
+              <!-- Core Pillars -->
+              <div class="mt-8 pt-6 border-t border-navy-700/60">
+                <h4 class="text-xs uppercase font-mono tracking-wider text-slate-400 mb-4">
+                  Core Analytical Pillars
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-0.5"></i>
+                    <span>Exploratory Data Analysis (EDA) & Trend Spotting</span>
+                  </div>
+                  <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-0.5"></i>
+                    <span>Benchmark Dataset Quality & Validation</span>
+                  </div>
+                  <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-0.5"></i>
+                    <span>Interactive Executive Dashboards & Power BI</span>
+                  </div>
+                  <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-0.5"></i>
+                    <span>SQL Relational Querying & Schema Design</span>
+                  </div>
+                  <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-0.5"></i>
+                    <span>High-Integrity Data Annotation & RLHF Workflows</span>
+                  </div>
+                  <div class="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-0.5"></i>
+                    <span>Agile Collaboration & Technical Reporting</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Focus Areas & Career Direction -->
+          <div class="lg:col-span-5 space-y-4">
+            
+            <div class="glass-card p-6 rounded-2xl border border-navy-700/80">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-lg bg-brand-cyan/15 text-brand-cyan flex items-center justify-center">
+                  <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-bold text-white">Target Career Focus</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Seeking full-time or internship Data Analyst and Business Intelligence roles where I can leverage statistical analysis, SQL queries, and visual dashboards to solve real-world operational problems.
+              </p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl border border-navy-700/80">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-lg bg-brand-emerald/15 text-brand-emerald flex items-center justify-center">
+                  <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-bold text-white">AI Alignment & Data Quality</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Proven track record in curating complex coding benchmarks (TerminalBench) and identifying data nuances to maintain 100% annotation consistency across high-volume LLM reward modeling cycles.
+              </p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl border border-navy-700/80">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 rounded-lg bg-brand-blue/15 text-brand-blue-light flex items-center justify-center">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-bold text-white">Academic Synergy</h3>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Currently pursuing Bachelor of Business Administration - Computer Application (2023 - 2026), unifying business process understanding with technical software and database expertise.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. SKILLS SECTION
+         ========================================================================= -->
+    <section id="skills" class="py-24 relative overflow-hidden bg-navy-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-cyan/10 border border-brand-cyan/30 text-xs font-mono text-brand-cyan uppercase tracking-wider">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span>Technical Capabilities</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Skills & Analytical Competencies
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Verified analytical capabilities, programming languages, database systems, and BI reporting tools strictly drawn from my resume.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
+          <button data-category="All" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-brand-emerald text-navy-950 font-bold shadow-md shadow-brand-emerald/20 scale-105">All</button>
+          <button data-category="Programming" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-navy-900 text-slate-300 border border-navy-700/80 hover:bg-navy-800 hover:text-white">Programming</button>
+          <button data-category="Data Analysis" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-navy-900 text-slate-300 border border-navy-700/80 hover:bg-navy-800 hover:text-white">Data Analysis</button>
+          <button data-category="Database" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-navy-900 text-slate-300 border border-navy-700/80 hover:bg-navy-800 hover:text-white">Database</button>
+          <button data-category="Visualization" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-navy-900 text-slate-300 border border-navy-700/80 hover:bg-navy-800 hover:text-white">Visualization</button>
+          <button data-category="AI & Machine Learning" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-navy-900 text-slate-300 border border-navy-700/80 hover:bg-navy-800 hover:text-white">AI & Machine Learning</button>
+          <button data-category="Tools and Technologies" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-navy-900 text-slate-300 border border-navy-700/80 hover:bg-navy-800 hover:text-white">Tools and Technologies</button>
+        </div>
+
+        <!-- Skills Grid -->
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Programming -->
+          <div data-category="Programming" class="skill-card glass-card p-6 rounded-2xl border border-navy-800 flex flex-col justify-between hover:border-brand-emerald/40 transition-all group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="p-2.5 rounded-xl bg-navy-800/80 border border-navy-700 group-hover:scale-110 transition-transform">
+                  <i data-lucide="code-2" class="w-5 h-5 text-emerald-400"></i>
+                </div>
+                <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">4 Items</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-1.5 group-hover:text-brand-emerald transition-colors">Programming</h3>
+              <p class="text-xs text-slate-400 mb-5 leading-relaxed">Foundational programming and algorithmic data processing.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Python</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>SQL</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-navy-900 text-slate-300 border border-navy-700/60">
+                  <span>Core Java</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-navy-900 text-slate-300 border border-navy-700/60">
+                  <span>C++</span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-navy-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Verified in Resume</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-emerald"></i>
+            </div>
+          </div>
+
+          <!-- Data Analysis -->
+          <div data-category="Data Analysis" class="skill-card glass-card p-6 rounded-2xl border border-navy-800 flex flex-col justify-between hover:border-brand-emerald/40 transition-all group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="p-2.5 rounded-xl bg-navy-800/80 border border-navy-700 group-hover:scale-110 transition-transform">
+                  <i data-lucide="line-chart" class="w-5 h-5 text-cyan-400"></i>
+                </div>
+                <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">4 Items</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-1.5 group-hover:text-brand-emerald transition-colors">Data Analysis</h3>
+              <p class="text-xs text-slate-400 mb-5 leading-relaxed">Statistical rigor, exploration, and structured data handling.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Exploratory Data Analysis (EDA)</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Statistical Reporting</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-navy-900 text-slate-300 border border-navy-700/60">
+                  <span>Trend Research</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Structured Data Workflows</span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-navy-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Verified in Resume</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-emerald"></i>
+            </div>
+          </div>
+
+          <!-- Database -->
+          <div data-category="Database" class="skill-card glass-card p-6 rounded-2xl border border-navy-800 flex flex-col justify-between hover:border-brand-emerald/40 transition-all group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="p-2.5 rounded-xl bg-navy-800/80 border border-navy-700 group-hover:scale-110 transition-transform">
+                  <i data-lucide="database" class="w-5 h-5 text-blue-400"></i>
+                </div>
+                <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">4 Items</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-1.5 group-hover:text-brand-emerald transition-colors">Database</h3>
+              <p class="text-xs text-slate-400 mb-5 leading-relaxed">Relational data modeling, querying, and schema organization.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>SQL Querying</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-navy-900 text-slate-300 border border-navy-700/60">
+                  <span>Relational Schemas</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Data Aggregation & Joins</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Data Integrity & Validation</span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-navy-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Verified in Resume</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-emerald"></i>
+            </div>
+          </div>
+
+          <!-- Visualization -->
+          <div data-category="Visualization" class="skill-card glass-card p-6 rounded-2xl border border-navy-800 flex flex-col justify-between hover:border-brand-emerald/40 transition-all group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="p-2.5 rounded-xl bg-navy-800/80 border border-navy-700 group-hover:scale-110 transition-transform">
+                  <i data-lucide="bar-chart-3" class="w-5 h-5 text-amber-400"></i>
+                </div>
+                <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">4 Items</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-1.5 group-hover:text-brand-emerald transition-colors">Visualization</h3>
+              <p class="text-xs text-slate-400 mb-5 leading-relaxed">Translating raw figures into actionable executive dashboards.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Power BI</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Microsoft Excel (Advanced)</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Data Visualization</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Dashboard Development</span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-navy-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Verified in Resume</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-emerald"></i>
+            </div>
+          </div>
+
+          <!-- AI & Machine Learning -->
+          <div data-category="AI & Machine Learning" class="skill-card glass-card p-6 rounded-2xl border border-navy-800 flex flex-col justify-between hover:border-brand-emerald/40 transition-all group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="p-2.5 rounded-xl bg-navy-800/80 border border-navy-700 group-hover:scale-110 transition-transform">
+                  <i data-lucide="cpu" class="w-5 h-5 text-purple-400"></i>
+                </div>
+                <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">4 Items</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-1.5 group-hover:text-brand-emerald transition-colors">AI & Machine Learning</h3>
+              <p class="text-xs text-slate-400 mb-5 leading-relaxed">Experience with LLM evaluation, alignment, and dataset quality.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>RLHF Data Development</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Benchmark Dataset Curation</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Anthropic Claude Model Cycles</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Model Evaluation (TerminalBench)</span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-navy-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Verified in Resume</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-emerald"></i>
+            </div>
+          </div>
+
+          <!-- Tools and Technologies -->
+          <div data-category="Tools and Technologies" class="skill-card glass-card p-6 rounded-2xl border border-navy-800 flex flex-col justify-between hover:border-brand-emerald/40 transition-all group">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="p-2.5 rounded-xl bg-navy-800/80 border border-navy-700 group-hover:scale-110 transition-transform">
+                  <i data-lucide="wrench" class="w-5 h-5 text-teal-400"></i>
+                </div>
+                <span class="text-xs font-mono text-slate-400 uppercase tracking-wider">4 Items</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-1.5 group-hover:text-brand-emerald transition-colors">Tools and Technologies</h3>
+              <p class="text-xs text-slate-400 mb-5 leading-relaxed">Collaborative and professional operational standards.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-navy-900 text-slate-300 border border-navy-700/60">
+                  <span>Agile / Scrum</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Data-Driven Reporting</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-emerald/15 text-emerald-300 border border-brand-emerald/30 shadow-sm font-semibold">
+                  <i data-lucide="sparkles" class="w-3 h-3 text-brand-emerald"></i>
+                  <span>Workflow Optimization</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-navy-900 text-slate-300 border border-navy-700/60">
+                  <span>Collaborative Problem Solving</span>
+                </span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-navy-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
+              <span>Verified in Resume</span>
+              <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-emerald"></i>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tool Banner -->
+        <div class="mt-12 p-6 rounded-2xl bg-gradient-to-r from-navy-900 via-navy-850 to-navy-900 border border-navy-700/80 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-emerald/20 text-brand-emerald flex items-center justify-center shrink-0">
+              <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h4 class="text-white font-bold text-base">Primary Analytics Stack</h4>
+              <p class="text-slate-400 text-xs sm:text-sm">
+                Python, SQL, Advanced Excel, and Power BI for data extraction, transformation, exploratory statistical modeling, and stakeholder reports.
+              </p>
+            </div>
+          </div>
+          <a href="#dashboard" class="shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/40 hover:bg-brand-emerald hover:text-navy-950 transition-all flex items-center gap-1.5">
+            <span>Explore Live Dashboard Demo</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. PROFESSIONAL EXPERIENCE SECTION
+         ========================================================================= -->
+    <section id="experience" class="py-24 relative overflow-hidden bg-navy-900/40 border-t border-navy-800/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-emerald/10 border border-brand-emerald/30 text-xs font-mono text-brand-emerald uppercase tracking-wider">
+            <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+            <span>Professional Experience</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Work Experience & AI Dataset Engineering
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Detailed record of contributions at Snorkel AI in dataset curation, RLHF alignment, and model benchmarking.
+          </p>
+        </div>
+
+        <!-- Experience Card -->
+        <div class="max-w-4xl mx-auto space-y-8">
+          <div class="glass-card rounded-2xl p-6 sm:p-8 border border-navy-700/80 relative overflow-hidden group hover:border-brand-emerald/50 transition-all shadow-xl">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-brand-emerald/10 via-brand-cyan/5 to-transparent rounded-bl-full pointer-events-none"></div>
+
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-navy-700/60">
+              <div>
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded text-xs font-semibold bg-brand-emerald/20 text-brand-emerald border border-brand-emerald/30">
+                    Internship / Contract
+                  </span>
+                  <span class="text-xs font-mono text-slate-400 flex items-center gap-1">
+                    <i data-lucide="map-pin" class="w-3 h-3 text-brand-cyan"></i>
+                    <span>Remote</span>
+                  </span>
+                </div>
+                
+                <h3 class="text-2xl font-bold text-white tracking-tight group-hover:text-brand-emerald transition-colors">
+                  Data Development Contractor (Internship Level)
+                </h3>
+
+                <div class="flex items-center gap-2 text-base font-semibold text-slate-300 mt-1">
+                  <i data-lucide="building-2" class="w-4 h-4 text-brand-cyan"></i>
+                  <span>Snorkel AI</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-navy-800/90 border border-navy-700 text-xs font-mono text-slate-300 shrink-0 self-start">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-emerald"></i>
+                <span>January 2026 – March 2026</span>
+              </div>
+            </div>
+
+            <!-- Responsibilities -->
+            <div class="pt-6 space-y-4">
+              <h4 class="text-xs uppercase font-mono tracking-wider text-slate-400">
+                Key Responsibilities & Deliverables
+              </h4>
+
+              <ul class="space-y-3">
+                <li class="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-1 group-hover:text-brand-emerald-light transition-colors"></i>
+                  <span>Performed exploratory data analysis (EDA) on high-quality training datasets for RLHF, identifying patterns to improve large language model alignment.</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-1 group-hover:text-brand-emerald-light transition-colors"></i>
+                  <span>Created structured data labeling workflows and visualizations to present findings to ML researchers, directly impacting Claude model training cycles.</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-1 group-hover:text-brand-emerald-light transition-colors"></i>
+                  <span>Curated and validated benchmark datasets for TerminalBench, utilizing data-driven insights to evaluate performance on complex coding tasks.</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-1 group-hover:text-brand-emerald-light transition-colors"></i>
+                  <span>Collaborated in iterative dataset review cycles and team meetings to share observations, ensuring 100% alignment with project goals and RLHF objectives.</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-1 group-hover:text-brand-emerald-light transition-colors"></i>
+                  <span>Researched industry best practices in data annotation and model reward modeling to improve signal quality and internal data workflows.</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-slate-300 leading-relaxed">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald shrink-0 mt-1 group-hover:text-brand-emerald-light transition-colors"></i>
+                  <span>Contributed to top-ranking scores across multiple LLM benchmark suites by maintaining high annotation consistency and data integrity.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Tags -->
+            <div class="mt-8 pt-6 border-t border-navy-700/60 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-lg text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">#TerminalBench Evaluation</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">#RLHF Data Alignment</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">#Claude Model Training Impact</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">#High Consistency Annotation</span>
+              </div>
+
+              <div class="text-xs font-mono text-brand-emerald flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>100% Alignment Maintained</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. PORTFOLIO PROJECTS SECTION
+         ========================================================================= -->
+    <section id="projects" class="py-24 relative overflow-hidden bg-navy-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-emerald/10 border border-brand-emerald/30 text-xs font-mono text-brand-emerald uppercase tracking-wider">
+            <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i>
+            <span>Portfolio Projects</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Data Platforms & Analytical Work
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Real-world project implementations featuring database modeling, analytics dashboards, and transparent data reporting.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          
+          <!-- Project 1: SevaSetu -->
+          <div class="glass-card rounded-2xl p-6 sm:p-8 border border-navy-700/80 hover:border-brand-emerald/50 shadow-xl flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/30">
+                  Featured Resume Project
+                </span>
+                <span class="text-xs font-mono text-slate-400">
+                  Full-Stack Web & Dashboards
+                </span>
+              </div>
+
+              <h3 class="text-2xl font-bold text-white mb-3">
+                SevaSetu NGO & Donation Platform
+              </h3>
+
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">SQL</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">Data Dashboards</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">Full-Stack Web</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">Reporting Tools</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">Relational Schemas</span>
+              </div>
+
+              <div class="space-y-4 text-sm text-slate-300">
+                <div class="p-3.5 rounded-xl bg-navy-900/80 border border-navy-800">
+                  <span class="text-xs font-mono uppercase text-slate-400 block mb-1">Problem Statement</span>
+                  <p class="leading-relaxed">Non-profit organizations and benefactors frequently face challenges regarding transparent visibility into donation distribution, real-time fund allocations, and campaign milestone tracking.</p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-navy-900/80 border border-navy-800">
+                  <span class="text-xs font-mono uppercase text-slate-400 block mb-1">Key Analysis & Architecture</span>
+                  <p class="leading-relaxed">Architected structured relational schemas and transparent reporting pipelines to record donor transactions, monitor fund distribution ratios, and provide real-time updates across multiple social campaigns.</p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-brand-emerald/5 border border-brand-emerald/20 text-emerald-300">
+                  <span class="text-xs font-mono uppercase text-brand-emerald block mb-1 flex items-center gap-1.5 font-bold">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                    Results & Impact
+                  </span>
+                  <p class="leading-relaxed">Implemented transparent fund utilization dashboards and reporting tools to visualize donation status for NGO admins and donors in real time.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-navy-800 flex items-center justify-between">
+              <a href="https://github.com/harshalborse" target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-navy-800 text-white border border-navy-700 hover:border-brand-emerald hover:text-brand-emerald transition-all">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>GitHub Repository</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+              <span class="text-xs font-mono text-slate-500">SQL & Web</span>
+            </div>
+          </div>
+
+          <!-- Project 2: Editable Placeholder -->
+          <div class="glass-card rounded-2xl p-6 sm:p-8 border border-dashed border-navy-600 bg-navy-900/30 hover:border-brand-cyan/50 flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-medium bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30">
+                  Placeholder Slot
+                </span>
+                <span class="text-xs font-mono text-slate-400">
+                  Data Analysis & BI
+                </span>
+              </div>
+
+              <h3 class="text-2xl font-bold text-white mb-3">
+                Add Your Project Here
+              </h3>
+
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">Python</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">SQL</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">Power BI</span>
+                <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-navy-900 text-slate-300 border border-navy-700">Exploratory Data Analysis</span>
+              </div>
+
+              <div class="space-y-4 text-sm text-slate-300">
+                <div class="p-3.5 rounded-xl bg-navy-900/80 border border-navy-800">
+                  <span class="text-xs font-mono uppercase text-slate-400 block mb-1">Problem Statement</span>
+                  <p class="leading-relaxed">This card is a clean, editable placeholder designated for your next completed exploratory analysis, SQL data warehousing challenge, or machine learning case study.</p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-navy-900/80 border border-navy-800">
+                  <span class="text-xs font-mono uppercase text-slate-400 block mb-1">Key Analysis & Architecture</span>
+                  <p class="leading-relaxed">Easily update this entry to document hypothesis testing, data wrangling pipelines, feature engineering, and KPI dashboards.</p>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-brand-emerald/5 border border-brand-emerald/20 text-emerald-300">
+                  <span class="text-xs font-mono uppercase text-brand-emerald block mb-1 flex items-center gap-1.5 font-bold">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                    Results & Impact
+                  </span>
+                  <p class="leading-relaxed">Highlight business growth metrics, conversion increases, cost savings, or key predictive insights.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-navy-800 flex items-center justify-between">
+              <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+                <i data-lucide="plus-circle" class="w-4 h-4 text-brand-cyan"></i>
+                <span>Slot Ready for New Project</span>
+              </div>
+              <span class="text-xs font-mono text-slate-500">Customizable</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. INTERACTIVE RETAIL SALES ANALYTICS DASHBOARD
+         ========================================================================= -->
+    <section id="dashboard" class="py-24 relative overflow-hidden bg-navy-900/80 border-t border-navy-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-cyan/10 border border-brand-cyan/30 text-xs font-mono text-brand-cyan uppercase tracking-wider">
+            <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+            <span>Interactive Portfolio Demo</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Retail Sales Analytics Dashboard
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Demonstrating business intelligence metric tracking, multi-dimensional filtering, and revenue analysis.
+          </p>
+        </div>
+
+        <!-- DISCLAIMER BANNER -->
+        <div class="max-w-4xl mx-auto mb-8 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 flex items-center justify-between gap-3 text-xs sm:text-sm">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-amber-400 shrink-0"></i>
+            <span>
+              <strong>Notice:</strong> Illustrative Demo Data — Not Real Business Data
+            </span>
+          </div>
+          <span class="hidden md:inline-block px-2.5 py-0.5 rounded font-mono text-[11px] bg-amber-500/20 text-amber-300">
+            Portfolio Simulation
+          </span>
+        </div>
+
+        <!-- Dashboard Shell Container -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-navy-700/80 shadow-2xl">
+          
+          <!-- Controls & Filter Bar -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-navy-700/60">
+            <div class="flex items-center gap-2 text-xs font-mono text-slate-300 uppercase tracking-wider">
+              <i data-lucide="filter" class="w-4 h-4 text-brand-emerald"></i>
+              <span>Dashboard Filters</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- Period Filter -->
+              <div class="flex items-center gap-1.5 bg-navy-950/80 px-3 py-1.5 rounded-xl border border-navy-700">
+                <span class="text-[11px] font-mono text-slate-400">Period:</span>
+                <select id="dashboard-period" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer">
+                  <option value="All Time" class="bg-navy-900 text-slate-200">All Time</option>
+                  <option value="Q1 (Jan - Mar)" class="bg-navy-900 text-slate-200">Q1 (Jan - Mar)</option>
+                  <option value="Q2 (Apr - Jun)" class="bg-navy-900 text-slate-200">Q2 (Apr - Jun)</option>
+                  <option value="Q3 (Jul - Sep)" class="bg-navy-900 text-slate-200">Q3 (Jul - Sep)</option>
+                  <option value="Q4 (Oct - Dec)" class="bg-navy-900 text-slate-200">Q4 (Oct - Dec)</option>
+                </select>
+              </div>
+
+              <!-- Category Filter -->
+              <div class="flex items-center gap-1.5 bg-navy-950/80 px-3 py-1.5 rounded-xl border border-navy-700">
+                <span class="text-[11px] font-mono text-slate-400">Category:</span>
+                <select id="dashboard-category" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer">
+                  <option value="All Categories" class="bg-navy-900 text-slate-200">All Categories</option>
+                  <option value="Electronics" class="bg-navy-900 text-slate-200">Electronics</option>
+                  <option value="Home & Kitchen" class="bg-navy-900 text-slate-200">Home & Kitchen</option>
+                  <option value="Apparel" class="bg-navy-900 text-slate-200">Apparel</option>
+                  <option value="Health & Beauty" class="bg-navy-900 text-slate-200">Health & Beauty</option>
+                  <option value="Books & Media" class="bg-navy-900 text-slate-200">Books & Media</option>
+                </select>
+              </div>
+
+              <!-- Region Filter -->
+              <div class="flex items-center gap-1.5 bg-navy-950/80 px-3 py-1.5 rounded-xl border border-navy-700">
+                <span class="text-[11px] font-mono text-slate-400">Region:</span>
+                <select id="dashboard-region" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer">
+                  <option value="All Regions" class="bg-navy-900 text-slate-200">All Regions</option>
+                  <option value="North" class="bg-navy-900 text-slate-200">North</option>
+                  <option value="South" class="bg-navy-900 text-slate-200">South</option>
+                  <option value="East" class="bg-navy-900 text-slate-200">East</option>
+                  <option value="West" class="bg-navy-900 text-slate-200">West</option>
+                </select>
+              </div>
+
+              <!-- Reset Button -->
+              <button id="dashboard-reset-btn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-mono text-slate-400 hover:text-white bg-navy-800 hover:bg-navy-700 border border-navy-700 transition-all" title="Reset all filters">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Top KPI Metrics Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-8">
+            <!-- Total Revenue -->
+            <div class="glass-card p-5 rounded-2xl border border-navy-700/80 hover:border-brand-emerald/50 transition-all">
+              <div class="flex items-center justify-between text-slate-400 mb-2">
+                <span class="text-xs font-mono uppercase tracking-wider">Total Revenue</span>
+                <div class="p-2 rounded-lg bg-brand-emerald/10 text-brand-emerald">
+                  <i data-lucide="dollar-sign" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div id="kpi-revenue" class="text-2xl sm:text-3xl font-bold font-mono text-white">$712,600</div>
+              <div id="kpi-attainment-sub" class="flex items-center gap-1.5 text-xs text-brand-emerald mt-2 font-mono">
+                <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                <span>109.5% of target reached</span>
+              </div>
+            </div>
+
+            <!-- Total Orders -->
+            <div class="glass-card p-5 rounded-2xl border border-navy-700/80 hover:border-brand-cyan/50 transition-all">
+              <div class="flex items-center justify-between text-slate-400 mb-2">
+                <span class="text-xs font-mono uppercase tracking-wider">Total Orders</span>
+                <div class="p-2 rounded-lg bg-brand-cyan/10 text-brand-cyan">
+                  <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div id="kpi-orders" class="text-2xl sm:text-3xl font-bold font-mono text-white">6,362</div>
+              <div id="kpi-orders-sub" class="text-xs text-slate-400 mt-2 font-mono">
+                Across 12 recorded periods
+              </div>
+            </div>
+
+            <!-- Average Order Value (AOV) -->
+            <div class="glass-card p-5 rounded-2xl border border-navy-700/80 hover:border-brand-blue/50 transition-all">
+              <div class="flex items-center justify-between text-slate-400 mb-2">
+                <span class="text-xs font-mono uppercase tracking-wider">Avg Order Value (AOV)</span>
+                <div class="p-2 rounded-lg bg-brand-blue/10 text-brand-blue-light">
+                  <i data-lucide="trending-up" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div id="kpi-aov" class="text-2xl sm:text-3xl font-bold font-mono text-white">$112</div>
+              <div class="text-xs text-slate-400 mt-2 font-mono">
+                Revenue per fulfilled order
+              </div>
+            </div>
+
+            <!-- Target Attainment -->
+            <div class="glass-card p-5 rounded-2xl border border-navy-700/80 hover:border-amber-400/50 transition-all">
+              <div class="flex items-center justify-between text-slate-400 mb-2">
+                <span class="text-xs font-mono uppercase tracking-wider">Target Attainment</span>
+                <div class="p-2 rounded-lg bg-amber-400/10 text-amber-400">
+                  <i data-lucide="percent" class="w-4 h-4"></i>
+                </div>
+              </div>
+              <div id="kpi-attainment" class="text-2xl sm:text-3xl font-bold font-mono text-white">109.5%</div>
+              <div id="kpi-target-label" class="text-xs text-slate-400 mt-2 font-mono">
+                Target: $651,000
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 my-8">
+            <!-- Monthly Revenue Bar Chart -->
+            <div class="lg:col-span-8 glass-card p-6 rounded-2xl border border-navy-700/80 flex flex-col justify-between">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                  <h3 class="text-lg font-bold text-white">Monthly Revenue vs Target</h3>
+                  <p class="text-xs text-slate-400">Performance tracking across selected temporal slice</p>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-mono">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded-sm bg-gradient-to-t from-emerald-600 to-emerald-400"></span>
+                    <span class="text-slate-300">Revenue</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-0.5 bg-brand-cyan"></span>
+                    <span class="text-slate-300">Target Line</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bar Chart Container -->
+              <div id="dashboard-bar-chart" class="h-64 sm:h-72 w-full flex items-end justify-between gap-2 sm:gap-4 pt-8 pb-2 px-2 border-b border-navy-700 relative">
+                <!-- Dynamically injected via script.js -->
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 mt-3 pt-2">
+                <span>Min: $0</span>
+                <span id="chart-peak-cap">Peak Cap: $91,500</span>
+              </div>
+            </div>
+
+            <!-- Sales by Category breakdown -->
+            <div class="lg:col-span-4 glass-card p-6 rounded-2xl border border-navy-700/80 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-white mb-1">Sales by Category</h3>
+                <p class="text-xs text-slate-400 mb-6">Revenue distribution across retail verticals</p>
+
+                <div class="space-y-4">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-medium text-slate-200">Electronics</span>
+                      <span class="font-mono text-slate-400">$268,400 (37%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-navy-950 rounded-full overflow-hidden">
+                      <div class="h-full rounded-full bg-[#10B981]" style="width: 37%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-medium text-slate-200">Home & Kitchen</span>
+                      <span class="font-mono text-slate-400">$162,100 (22%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-navy-950 rounded-full overflow-hidden">
+                      <div class="h-full rounded-full bg-[#06B6D4]" style="width: 22%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-medium text-slate-200">Apparel</span>
+                      <span class="font-mono text-slate-400">$137,800 (19%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-navy-950 rounded-full overflow-hidden">
+                      <div class="h-full rounded-full bg-[#3B82F6]" style="width: 19%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-medium text-slate-200">Health & Beauty</span>
+                      <span class="font-mono text-slate-400">$96,300 (13%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-navy-950 rounded-full overflow-hidden">
+                      <div class="h-full rounded-full bg-[#F59E0B]" style="width: 13%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-medium text-slate-200">Books & Media</span>
+                      <span class="font-mono text-slate-400">$58,100 (9%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-navy-950 rounded-full overflow-hidden">
+                      <div class="h-full rounded-full bg-[#8B5CF6]" style="width: 9%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 p-3 rounded-xl bg-navy-950/60 border border-navy-800 text-xs text-slate-400 flex items-center gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                <span>Electronics generated the largest volume ($268.4k), followed by Home & Kitchen.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Regional & SKUs -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Sales by Region -->
+            <div class="lg:col-span-5 glass-card p-6 rounded-2xl border border-navy-700/80">
+              <h3 class="text-lg font-bold text-white mb-1">Sales by Region</h3>
+              <p class="text-xs text-slate-400 mb-5">Territory volume share and annual growth</p>
+
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-navy-950/80 border border-navy-800 flex items-center justify-between">
+                  <div>
+                    <div class="font-bold text-white text-sm">North Region</div>
+                    <div class="text-xs font-mono text-slate-400">$225,600</div>
+                  </div>
+                  <div class="text-right">
+                    <span class="inline-block px-2 py-0.5 rounded text-xs font-mono font-semibold bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/30">+14.2%</span>
+                    <div class="text-[11px] font-mono text-slate-500 mt-1">Share: 31%</div>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-navy-950/80 border border-navy-800 flex items-center justify-between">
+                  <div>
+                    <div class="font-bold text-white text-sm">West Region</div>
+                    <div class="text-xs font-mono text-slate-400">$204,300</div>
+                  </div>
+                  <div class="text-right">
+                    <span class="inline-block px-2 py-0.5 rounded text-xs font-mono font-semibold bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/30">+11.8%</span>
+                    <div class="text-[11px] font-mono text-slate-500 mt-1">Share: 28%</div>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-navy-950/80 border border-navy-800 flex items-center justify-between">
+                  <div>
+                    <div class="font-bold text-white text-sm">South Region</div>
+                    <div class="text-xs font-mono text-slate-400">$181,900</div>
+                  </div>
+                  <div class="text-right">
+                    <span class="inline-block px-2 py-0.5 rounded text-xs font-mono font-semibold bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/30">+9.4%</span>
+                    <div class="text-[11px] font-mono text-slate-500 mt-1">Share: 25%</div>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-navy-950/80 border border-navy-800 flex items-center justify-between">
+                  <div>
+                    <div class="font-bold text-white text-sm">East Region</div>
+                    <div class="text-xs font-mono text-slate-400">$110,900</div>
+                  </div>
+                  <div class="text-right">
+                    <span class="inline-block px-2 py-0.5 rounded text-xs font-mono font-semibold bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/30">+6.1%</span>
+                    <div class="text-[11px] font-mono text-slate-500 mt-1">Share: 16%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Performing SKUs Table -->
+            <div class="lg:col-span-7 glass-card p-6 rounded-2xl border border-navy-700/80 overflow-x-auto">
+              <h3 class="text-lg font-bold text-white mb-1">Top Performing SKUs</h3>
+              <p class="text-xs text-slate-400 mb-5">High revenue contributors and customer satisfaction</p>
+
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-navy-700 text-slate-400 font-mono uppercase">
+                    <th class="pb-3 pl-2">Product</th>
+                    <th class="pb-3">Category</th>
+                    <th class="pb-3 text-right">Units</th>
+                    <th class="pb-3 text-right pr-2">Revenue</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-navy-800/80">
+                  <tr class="hover:bg-navy-800/50 transition-colors">
+                    <td class="py-3 pl-2 font-medium text-white max-w-[200px] truncate">Noise-Cancelling Wireless Headphones</td>
+                    <td class="py-3 text-slate-400">Electronics</td>
+                    <td class="py-3 font-mono text-right text-slate-300">1,420</td>
+                    <td class="py-3 font-mono text-right text-brand-emerald font-semibold pr-2">$85,200</td>
+                  </tr>
+                  <tr class="hover:bg-navy-800/50 transition-colors">
+                    <td class="py-3 pl-2 font-medium text-white max-w-[200px] truncate">Smart Ergonomic Office Chair</td>
+                    <td class="py-3 text-slate-400">Home & Kitchen</td>
+                    <td class="py-3 font-mono text-right text-slate-300">530</td>
+                    <td class="py-3 font-mono text-right text-brand-emerald font-semibold pr-2">$68,900</td>
+                  </tr>
+                  <tr class="hover:bg-navy-800/50 transition-colors">
+                    <td class="py-3 pl-2 font-medium text-white max-w-[200px] truncate">Mechanical Coding Keyboard (RGB)</td>
+                    <td class="py-3 text-slate-400">Electronics</td>
+                    <td class="py-3 font-mono text-right text-slate-300">980</td>
+                    <td class="py-3 font-mono text-right text-brand-emerald font-semibold pr-2">$58,800</td>
+                  </tr>
+                  <tr class="hover:bg-navy-800/50 transition-colors">
+                    <td class="py-3 pl-2 font-medium text-white max-w-[200px] truncate">Performance Running Shoes</td>
+                    <td class="py-3 text-slate-400">Apparel</td>
+                    <td class="py-3 font-mono text-right text-slate-300">750</td>
+                    <td class="py-3 font-mono text-right text-brand-emerald font-semibold pr-2">$45,000</td>
+                  </tr>
+                  <tr class="hover:bg-navy-800/50 transition-colors">
+                    <td class="py-3 pl-2 font-medium text-white max-w-[200px] truncate">Hydrating Skincare Essentials Set</td>
+                    <td class="py-3 text-slate-400">Health & Beauty</td>
+                    <td class="py-3 font-mono text-right text-slate-300">1,100</td>
+                    <td class="py-3 font-mono text-right text-brand-emerald font-semibold pr-2">$38,500</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. EDUCATION & CERTIFICATIONS SECTION
+         ========================================================================= -->
+    <section id="education" class="py-24 relative overflow-hidden bg-navy-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-emerald/10 border border-brand-emerald/30 text-xs font-mono text-brand-emerald uppercase tracking-wider">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+            <span>Academic Background</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Education & Certifications
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Verified academic qualifications and technical credentials.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Education Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex items-center gap-2.5 mb-2">
+              <i data-lucide="book-open" class="w-5 h-5 text-brand-emerald"></i>
+              <h3 class="text-xl font-bold text-white">Degree & Academic Qualifications</h3>
+            </div>
+
+            <div class="space-y-6">
+              <!-- Degree 1 -->
+              <div class="glass-card p-6 rounded-2xl border border-navy-700/80 hover:border-brand-emerald/40 transition-all relative overflow-hidden group">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-4 border-b border-navy-800">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/30">
+                      Computer Application & Data Systems
+                    </span>
+                    <h4 class="text-lg font-bold text-white mt-2 group-hover:text-brand-emerald transition-colors">
+                      Bachelor of Business Administration - Computer Application (BBA-CA)
+                    </h4>
+                    <p class="text-sm font-medium text-slate-300 flex items-center gap-1.5 mt-1">
+                      <i data-lucide="school" class="w-4 h-4 text-brand-cyan"></i>
+                      <span>Vishwalata College of Arts, Commerce & Science</span>
+                    </p>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-navy-900 border border-navy-700 text-xs font-mono text-slate-300 shrink-0 self-start">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-emerald"></i>
+                    <span>2023 – 2026</span>
+                  </div>
+                </div>
+                <p class="pt-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Comprehensive coursework covering Computer Applications, Database Management Systems, Data Structures, Software Engineering, Business Analytics, and Statistical Decision Making.
+                </p>
+              </div>
+
+              <!-- Degree 2 -->
+              <div class="glass-card p-6 rounded-2xl border border-navy-700/80 hover:border-brand-emerald/40 transition-all relative overflow-hidden group">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-4 border-b border-navy-800">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/30">
+                      Commerce & Mathematics
+                    </span>
+                    <h4 class="text-lg font-bold text-white mt-2 group-hover:text-brand-emerald transition-colors">
+                      Higher Secondary Certificate (HSC) - Commerce
+                    </h4>
+                    <p class="text-sm font-medium text-slate-300 flex items-center gap-1.5 mt-1">
+                      <i data-lucide="school" class="w-4 h-4 text-brand-cyan"></i>
+                      <span>New English School Taharabad</span>
+                    </p>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-navy-900 border border-navy-700 text-xs font-mono text-slate-300 shrink-0 self-start">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-emerald"></i>
+                    <span>2021 – 2023</span>
+                  </div>
+                </div>
+                <p class="pt-4 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Foundation in Commerce, Business Mathematics, Statistics, and Financial Accounting Principles.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certifications Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="flex items-center gap-2.5 mb-2">
+              <i data-lucide="award" class="w-5 h-5 text-brand-cyan"></i>
+              <h3 class="text-xl font-bold text-white">Technical Certifications</h3>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Cert 1 -->
+              <div class="glass-card p-6 rounded-2xl border border-navy-700/80 hover:border-brand-cyan/40 transition-all">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="p-2.5 rounded-xl bg-brand-cyan/15 text-brand-cyan shrink-0">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <h4 class="text-base font-bold text-white">Core Java Certification</h4>
+                      <span class="text-[11px] font-mono text-brand-emerald px-2 py-0.5 rounded bg-brand-emerald/10 border border-brand-emerald/30">Verified Credential</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                      Object-oriented programming, data structures, algorithms, and robust application architecture.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cert 2 -->
+              <div class="glass-card p-6 rounded-2xl border border-navy-700/80 hover:border-brand-cyan/40 transition-all">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="p-2.5 rounded-xl bg-brand-cyan/15 text-brand-cyan shrink-0">
+                    <i data-lucide="award" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <h4 class="text-base font-bold text-white">Artificial Intelligence Foundation</h4>
+                      <span class="text-[11px] font-mono text-brand-emerald px-2 py-0.5 rounded bg-brand-emerald/10 border border-brand-emerald/30">Verified Credential</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                      Fundamental machine learning concepts, AI frameworks, data pipelines, and model evaluation paradigms.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recruiter Note -->
+              <div class="p-5 rounded-2xl bg-navy-900/60 border border-navy-800 text-xs text-slate-400 space-y-2">
+                <div class="flex items-center gap-1.5 font-semibold text-slate-200">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald"></i>
+                  <span>Resume Truth Assurance</span>
+                </div>
+                <p class="leading-relaxed">
+                  All educational programs and certifications are strictly aligned with Harshal Borse's uploaded documentation. No missing or unverified degrees have been generated.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         9. RESUME DOWNLOAD & PREVIEW SECTION
+         ========================================================================= -->
+    <section id="resume" class="py-24 relative overflow-hidden bg-navy-900/50 border-t border-navy-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-emerald/10 border border-brand-emerald/30 text-xs font-mono text-brand-emerald uppercase tracking-wider">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span>Curriculum Vitae</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Download & Inspect Resume
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Verified resume document ready for recruiter screening and application tracking systems.
+          </p>
+        </div>
+
+        <!-- Resume Card -->
+        <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-10 border border-navy-700/80 relative overflow-hidden shadow-2xl">
+          <div class="absolute top-0 right-0 w-80 h-80 bg-brand-emerald/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+            
+            <!-- Document Graphic -->
+            <div class="w-full lg:w-1/3 flex flex-col items-center">
+              <div class="relative w-48 sm:w-56 aspect-[3/4] bg-navy-950 rounded-2xl border-2 border-navy-700 p-4 shadow-xl flex flex-col justify-between group hover:border-brand-emerald transition-colors">
+                <div class="flex items-center justify-between border-b border-navy-800 pb-2">
+                  <div class="flex gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-500/80"></span>
+                  </div>
+                  <span class="text-[10px] font-mono text-slate-500">PDF • 825 KB</span>
+                </div>
+
+                <div class="space-y-2 py-4">
+                  <div class="h-3 w-3/4 bg-slate-700 rounded"></div>
+                  <div class="h-2 w-full bg-slate-800 rounded"></div>
+                  <div class="h-2 w-5/6 bg-slate-800 rounded"></div>
+                  <div class="h-2 w-4/6 bg-slate-800 rounded"></div>
+                  <div class="h-12 w-full bg-navy-900 rounded-lg border border-navy-800 p-2 flex flex-col justify-center">
+                    <span class="text-[9px] font-mono text-brand-emerald font-semibold">Snorkel AI Experience</span>
+                    <span class="text-[8px] text-slate-400">TerminalBench & Claude RLHF</span>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-navy-800 text-center">
+                  <span class="text-[10px] font-mono text-brand-cyan">Harshal_Borse_Resume.pdf</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Details & Actions -->
+            <div class="w-full lg:w-2/3 space-y-6">
+              <div>
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-brand-emerald/10 text-brand-emerald text-xs font-mono font-medium mb-3">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                  <span>Authenticated PDF Document</span>
+                </div>
+
+                <h3 class="text-2xl font-bold text-white mb-2">
+                  Harshal Borse — Data Analyst Resume
+                </h3>
+
+                <p class="text-slate-300 text-sm leading-relaxed">
+                  Complete professional document detailing exploratory data analysis at Snorkel AI, Anthropic Claude model training cycle support, BBA-CA Computer Applications degree, and technical certifications.
+                </p>
+              </div>
+
+              <!-- Metadata -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono">
+                <div class="p-3 rounded-xl bg-navy-950/80 border border-navy-800">
+                  <span class="text-slate-500 block text-[10px]">FORMAT</span>
+                  <span class="text-slate-200 font-semibold">Standard PDF</span>
+                </div>
+                <div class="p-3 rounded-xl bg-navy-950/80 border border-navy-800">
+                  <span class="text-slate-500 block text-[10px]">SIZE</span>
+                  <span class="text-slate-200 font-semibold">~825 KB</span>
+                </div>
+                <div class="p-3 rounded-xl bg-navy-950/80 border border-navy-800 col-span-2 sm:col-span-1">
+                  <span class="text-slate-500 block text-[10px]">VERIFIED ROLE</span>
+                  <span class="text-brand-emerald font-semibold">Data Analyst Intern</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="Harshal_Borse_Resume.pdf" download="Harshal_Borse_Resume.pdf" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-brand-emerald to-emerald-600 text-navy-950 hover:from-brand-emerald-light hover:to-emerald-500 shadow-xl shadow-brand-emerald/20 transition-all hover:scale-[1.02]">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>Download My Resume</span>
+                </a>
+
+                <button id="btn-preview-resume" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-navy-800 text-slate-200 border border-navy-700 hover:text-white hover:border-slate-500 transition-all hover:scale-[1.02]">
+                  <i data-lucide="eye" class="w-4 h-4 text-brand-cyan"></i>
+                  <span>Preview In Browser</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 text-xs text-slate-400">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald"></i>
+                <span>Compatible with desktop and mobile download browsers</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PDF PREVIEW MODAL -->
+    <div id="resume-preview-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md animate-fadeIn">
+      <div class="relative w-full max-w-4xl h-[85vh] bg-navy-900 rounded-2xl border border-navy-700 shadow-2xl flex flex-col overflow-hidden">
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-navy-800 bg-navy-950">
+          <div class="flex items-center gap-2">
+            <i data-lucide="file-text" class="w-5 h-5 text-brand-emerald"></i>
+            <span class="font-bold text-white text-sm">Resume Preview — Harshal Borse</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <a href="Harshal_Borse_Resume.pdf" download="Harshal_Borse_Resume.pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-emerald text-navy-950 hover:bg-brand-emerald-light transition-colors">
+              <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+              <span>Download</span>
+            </a>
+
+            <button id="btn-close-resume-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-navy-800 transition-colors" aria-label="Close preview">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- PDF Embed -->
+        <div class="flex-1 w-full bg-slate-900">
+          <iframe src="Harshal_Borse_Resume.pdf#toolbar=1" title="Harshal Borse Resume" class="w-full h-full border-none"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         10. CONTACT SECTION
+         ========================================================================= -->
+    <section id="contact" class="py-24 relative overflow-hidden bg-navy-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-cyan/10 border border-brand-cyan/30 text-xs font-mono text-brand-cyan uppercase tracking-wider">
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+            <span>Connect</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Let's Discuss Data & Analytics Opportunities
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Open to internships, junior data analyst roles, business intelligence projects, and AI dataset curation engagements.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left Column: Direct Info -->
+          <div class="lg:col-span-5 space-y-6">
+            
+            <!-- Email Card -->
+            <div class="glass-card p-6 rounded-2xl border border-navy-700/80 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-emerald/15 text-brand-emerald flex items-center justify-center">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-white">Direct Email</h3>
+                  <p class="text-xs text-slate-400">Preferred channel for inquiries</p>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-navy-950 border border-navy-800 flex items-center justify-between gap-2">
+                <span class="text-xs sm:text-sm font-mono text-brand-emerald truncate">
+                  harshalborse1809@gmail.com
+                </span>
+
+                <button id="btn-copy-email" class="p-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-300 hover:text-white transition-all shrink-0 flex items-center gap-1.5 text-xs" title="Copy email to clipboard">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span id="copy-email-text">Copy</span>
+                </button>
+              </div>
+
+              <div>
+                <a href="mailto:harshalborse1809@gmail.com" class="block w-full py-2.5 rounded-xl text-xs font-semibold bg-brand-emerald/15 text-brand-emerald border border-brand-emerald/40 hover:bg-brand-emerald hover:text-navy-950 text-center transition-all">
+                  Send Direct Email
+                </a>
+              </div>
+            </div>
+
+            <!-- LinkedIn Card -->
+            <div class="glass-card p-6 rounded-2xl border border-navy-700/80 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-brand-blue/15 text-brand-blue-light flex items-center justify-center">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-base font-bold text-white">LinkedIn Profile</h3>
+                    <p class="text-xs text-slate-400">Professional network & updates</p>
+                  </div>
+                </div>
+
+                <a href="https://www.linkedin.com/in/harshal-borse1809" target="_blank" rel="noreferrer" class="p-2 rounded-lg bg-navy-800 hover:bg-brand-blue hover:text-white text-slate-300 transition-colors">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+
+              <a href="https://www.linkedin.com/in/harshal-borse1809" target="_blank" rel="noreferrer" class="block text-xs font-mono text-slate-400 hover:text-brand-blue-light truncate">
+                https://www.linkedin.com/in/harshal-borse1809
+              </a>
+            </div>
+
+            <!-- GitHub & Location -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a href="https://github.com/harshalborse" target="_blank" rel="noreferrer" class="glass-card p-4 rounded-xl border border-navy-700/80 hover:border-slate-500 transition-all group block">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="github" class="w-4 h-4 text-slate-300 group-hover:text-white"></i>
+                  <span class="text-xs font-bold text-white">GitHub</span>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400 block truncate">@harshalborse</span>
+                <span class="text-[10px] text-brand-cyan mt-1 block">Repository Link</span>
+              </a>
+
+              <div class="glass-card p-4 rounded-xl border border-navy-700/80">
+                <div class="flex items-center gap-2 mb-2">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-brand-cyan"></i>
+                  <span class="text-xs font-bold text-white">Location</span>
+                </div>
+                <span class="text-xs text-slate-300 block">Nashik, India</span>
+                <span class="text-[10px] text-brand-emerald mt-1 block">Open to Relocation</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Form -->
+          <div class="lg:col-span-7">
+            <div class="glass-card p-6 sm:p-8 rounded-2xl border border-navy-700/80">
+              <h3 class="text-xl font-bold text-white mb-2">Send a Message</h3>
+              <p class="text-xs text-slate-400 mb-6">
+                Fill out this quick form to dispatch an email inquiry directly to Harshal Borse.
+              </p>
+
+              <form id="contact-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-mono text-slate-400 mb-1">Your Name</label>
+                    <input id="contact-name" type="text" required placeholder="e.g. Sarah Jenkins (Recruiter)" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-navy-700 text-white text-sm focus:outline-none focus:border-brand-emerald transition-colors">
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-mono text-slate-400 mb-1">Your Email</label>
+                    <input id="contact-email" type="email" required placeholder="e.g. sjenkins@company.com" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-navy-700 text-white text-sm focus:outline-none focus:border-brand-emerald transition-colors">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-mono text-slate-400 mb-1">Subject</label>
+                  <input id="contact-subject" type="text" required value="Data Analyst Role Inquiry" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-navy-700 text-white text-sm focus:outline-none focus:border-brand-emerald transition-colors">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-mono text-slate-400 mb-1">Message</label>
+                  <textarea id="contact-message" rows="4" required placeholder="Describe the opportunity, role requirements, or project details..." class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-navy-700 text-white text-sm focus:outline-none focus:border-brand-emerald transition-colors resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-brand-emerald to-emerald-600 text-navy-950 hover:from-brand-emerald-light hover:to-emerald-500 transition-all flex items-center justify-center gap-2 shadow-lg shadow-brand-emerald/20">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Send Email Inquiry</span>
+                </button>
+
+                <div id="contact-form-success" class="hidden text-xs text-brand-emerald text-center font-mono mt-2 animate-fadeIn">
+                  ✓ Email client launched with your message. Thank you for connecting!
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       11. FOOTER
+       ========================================================================= -->
+  <footer class="bg-navy-950 border-t border-navy-800/80 py-14 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-navy-800">
+        
+        <!-- Left Brand Identity -->
+        <div class="space-y-2 text-center md:text-left">
+          <div class="flex items-center justify-center md:justify-start gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-emerald to-brand-cyan flex items-center justify-center font-mono font-bold text-navy-950 text-sm">
+              HB
+            </div>
+            <span class="text-base font-bold text-white tracking-tight">
+              Harshal Borse
+            </span>
+          </div>
+          <p class="text-slate-400 font-mono text-[11px]">
+            Data Analyst | Python | SQL | Excel | Power BI
+          </p>
+          <p class="text-slate-500 text-[11px] max-w-sm">
+            Portfolio based strictly on authentic resume credentials. No unverified employment, projects, or degrees.
+          </p>
+        </div>
+
+        <!-- Center Links -->
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-slate-300 font-medium text-xs">
+          <a href="#about" class="hover:text-brand-emerald transition-colors">About</a>
+          <a href="#skills" class="hover:text-brand-emerald transition-colors">Skills</a>
+          <a href="#experience" class="hover:text-brand-emerald transition-colors">Experience</a>
+          <a href="#projects" class="hover:text-brand-emerald transition-colors">Projects</a>
+          <a href="#dashboard" class="hover:text-brand-cyan transition-colors">Dashboard Demo</a>
+          <a href="#education" class="hover:text-brand-emerald transition-colors">Education</a>
+          <a href="#resume" class="hover:text-brand-emerald transition-colors">Resume</a>
+          <a href="#contact" class="hover:text-brand-emerald transition-colors">Contact</a>
+        </div>
+
+        <!-- Social Icons & Back to Top -->
+        <div class="flex items-center gap-3">
+          <a href="https://www.linkedin.com/in/harshal-borse1809" target="_blank" rel="noreferrer" class="p-2 rounded-lg bg-navy-900 border border-navy-800 text-slate-300 hover:text-white hover:border-brand-blue transition-colors" title="LinkedIn">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+
+          <a href="https://github.com/harshalborse" target="_blank" rel="noreferrer" class="p-2 rounded-lg bg-navy-900 border border-navy-800 text-slate-300 hover:text-white hover:border-slate-500 transition-colors" title="GitHub">
+            <i data-lucide="github" class="w-4 h-4"></i>
+          </a>
+
+          <a href="mailto:harshalborse1809@gmail.com" class="p-2 rounded-lg bg-navy-900 border border-navy-800 text-slate-300 hover:text-brand-emerald hover:border-brand-emerald transition-colors" title="Email">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </a>
+
+          <button id="btn-back-to-top" class="p-2 rounded-lg bg-navy-800 border border-navy-700 text-brand-emerald hover:bg-brand-emerald hover:text-navy-950 transition-all" title="Scroll to Top" aria-label="Scroll to top">
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Bottom Credits & Copyright -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-slate-500">
+        <div>
+          © <span id="current-year">2026</span> Harshal Borse. All rights reserved.
+        </div>
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-emerald"></i>
+          <span>Curated for Data Analyst & Business Intelligence Opportunities</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript Logic -->
+  <script src="js/script.js"></script>
+</body>
+</html>

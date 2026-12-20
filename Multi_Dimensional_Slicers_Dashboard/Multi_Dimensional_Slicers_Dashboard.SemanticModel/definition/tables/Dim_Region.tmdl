@@ -1,0 +1,42 @@
+table Dim_Region
+	lineageTag: f0b5dab3-735f-44e2-83cb-78cbf57b0918
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: c55295fb-f85b-4ce2-8c64-d3947ba079ae
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column Region
+		dataType: string
+		lineageTag: d27a460a-93bc-4e23-8692-e6f2771ad99d
+		summarizeBy: none
+		sourceColumn: Region
+		sortByColumn: RegionSort
+
+	column RegionSort
+		dataType: int64
+		isHidden
+		lineageTag: 687a6023-ce22-4fb5-b934-34da00e09a82
+		summarizeBy: none
+		sourceColumn: RegionSort
+
+	column PortfolioShareLabel
+		dataType: string
+		isHidden
+		lineageTag: 33c27c64-b6fa-44c7-aaee-b389b7f01744
+		summarizeBy: none
+		sourceColumn: PortfolioShareLabel
+
+	partition Dim_Region = m
+		mode: import
+		source =
+				let
+				    // Source data derived from portfolio sampleDashboard (Dim_Region.csv)
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlTSUfLLLyrJUNIBs40NVZVidaKVjJR0lMJTi0uUdMBMIwuIsLGSjlJwfilYOYhtZAoRN1HSUXJNBCsHMQ3NVJViYwE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"RegionKey" = _t, #"Region" = _t, #"RegionSort" = _t, #"PortfolioShareLabel" = _t]),
+				    ChangedTypes = Table.TransformColumnTypes(Source, {{"RegionKey", Int64.Type}, {"Region", type text}, {"RegionSort", Int64.Type}, {"PortfolioShareLabel", type text}})
+				in
+				    ChangedTypes
+

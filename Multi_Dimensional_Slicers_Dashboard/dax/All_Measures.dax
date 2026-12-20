@@ -1,0 +1,154 @@
+// [01. Core KPIs] Total retail sales revenue across selected Period, Category, and Region slicers.
+Total Revenue =
+    COALESCE ( SUM ( Fact_Retail_Sales[Revenue] ), 0 )
+
+// [01. Core KPIs] Actual monthly revenue series for Monthly Revenue vs. Target chart.
+Actual =
+    [Total Revenue]
+
+// [01. Core KPIs] Total completed order deliveries across active slicers.
+Total Orders =
+    COALESCE ( SUM ( Fact_Retail_Sales[Orders] ), 0 )
+
+// [01. Core KPIs] Average revenue per checkout transaction (Total Revenue / Total Orders).
+Avg Order Value =
+    DIVIDE ( [Total Revenue], [Total Orders], 0 )
+
+// [01. Core KPIs] Total revenue quota / target across active slicers.
+Total Target =
+    COALESCE ( SUM ( Fact_Retail_Sales[TargetRevenue] ), 0 )
+
+// [01. Core KPIs] Target quota series for Monthly Revenue vs. Target chart.
+Target =
+    [Total Target]
+
+// [01. Core KPIs] Percentage of revenue quota achieved (Total Revenue / Total Target).
+Target Attainment =
+    DIVIDE ( [Total Revenue], [Total Target], 0 )
+
+// [01. Core KPIs] Total product units sold.
+Units =
+    SUM ( Fact_Retail_Sales[UnitsSold] )
+
+// [02. Variance & Growth] Baseline prior-period revenue benchmark.
+Prior Period Revenue =
+    SUM ( Fact_Retail_Sales[PriorPeriodRevenue] )
+
+// [02. Variance & Growth] Percentage revenue growth vs. previous period (+12.4% baseline).
+Revenue vs Prev Period % =
+    DIVIDE ( [Total Revenue] - [Prior Period Revenue], [Prior Period Revenue], 0 )
+
+// [02. Variance & Growth] Dollar variance between Actual Revenue and Target Quota.
+Revenue Variance to Target =
+    [Total Revenue] - [Total Target]
+
+// [02. Variance & Growth] Prior-year regional revenue benchmark for Regional Momentum growth.
+Prior Year Revenue =
+    SUM ( Fact_Retail_Sales[PriorYearRevenue] )
+
+// [02. Variance & Growth] Year-over-year regional momentum growth (+14.2% North, +11.8% West, +9.4% South, +6.1% East).
+Regional YoY Growth % =
+    DIVIDE ( [Total Revenue] - [Prior Year Revenue], [Prior Year Revenue], 0 )
+
+// [03. Shares & Rankings] Category revenue contribution percentage within selected Period and Region.
+Category Share % =
+    VAR CatRev = SUM ( Fact_Retail_Sales[Revenue] )
+    VAR TotalAcrossCats = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), ALL ( Dim_Category ) )
+    RETURN DIVIDE ( CatRev, TotalAcrossCats, 0 )
+
+// [03. Shares & Rankings] Product line-item revenue used in Top-Performing Product Line Items table.
+Product Revenue =
+    SUM ( Fact_Retail_Sales[Revenue] )
+
+// [03. Shares & Rankings] Dynamic dense rank of products by revenue within active slicer context.
+Product Rank Number =
+    IF (
+        NOT ISBLANK ( [Product Revenue] ) && [Product Revenue] > 0,
+        RANKX (
+            ALLSELECTED ( Dim_Product[ProductKey], Dim_Product[Item Name], Dim_Product[Category], Dim_Product[CustomerRating] ),
+            [Product Revenue],
+            ,
+            DESC,
+            DENSE
+        )
+    )
+
+// [03. Shares & Rankings] Formatted rank badge (#1 .. #5) matching portfolio SKU table.
+Rank =
+    VAR r = [Product Rank Number] RETURN IF ( NOT ISBLANK ( r ), "#" & FORMAT ( r, "0" ) )
+
+// [03. Shares & Rankings] Formatted star rating (★ 4.8) matching portfolio SKU table.
+Rating =
+    VAR r = AVERAGE ( Dim_Product[CustomerRating] )
+    RETURN IF ( NOT ISBLANK ( r ) && [Product Revenue] > 0, UNICHAR ( 9733 ) & " " & FORMAT ( r, "0.0" ) )
+
+// [04. Dynamic UI Callouts] Dynamic sub-label on Total Revenue KPI card.
+Revenue Growth Callout =
+    VAR g = [Revenue vs Prev Period %]
+    RETURN IF ( g >= 0, UNICHAR ( 8599 ) & " " & FORMAT ( g, "+0.0%;-0.0%;0.0%" ) & " vs Prev Period", UNICHAR ( 8600 ) & " " & FORMAT ( g, "+0.0%;-0.0%;0.0%" ) & " vs Prev Period" )
+
+// [04. Dynamic UI Callouts] Sub-label on Total Orders KPI card.
+Orders Callout =
+    "Completed Deliveries"
+
+// [04. Dynamic UI Callouts] Sub-label on Avg Order Value KPI card.
+AOV Callout =
+    "Per checkout transaction"
+
+// [04. Dynamic UI Callouts] Dynamic Target quota sub-label on Target Attainment KPI card.
+Target Callout =
+    "Target: " & FORMAT ( [Total Target], "$#,0" )
+
+// [04. Dynamic UI Callouts] Dynamic header badge showing count of top SKUs displayed.
+High Velocity SKU Badge =
+    VAR ActiveProducts = COUNTROWS ( FILTER ( VALUES ( Dim_Product[ProductKey] ), [Product Revenue] > 0 ) )
+    VAR ShownCount = MIN ( 5, COALESCE ( ActiveProducts, 0 ) )
+    RETURN FORMAT ( ShownCount, "0" ) & " High Velocity SKUs"
+
+// [05. Regional Momentum Cards] Dynamic North revenue formatted in $k (respects Period, Category, and Region slicers).
+North Sales ($k) =
+    VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "North" ) )
+    RETURN "$" & FORMAT ( ROUND ( DIVIDE ( COALESCE ( Rev, 0 ), 1000, 0 ), 0 ), "#,0" ) & "k"
+
+// [05. Regional Momentum Cards] Dynamic North YoY momentum growth label.
+North Momentum % =
+    VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "North" ) )
+    VAR PY  = CALCULATE ( SUM ( Fact_Retail_Sales[PriorYearRevenue] ), KEEPFILTERS ( Dim_Region[Region] = "North" ) )
+    VAR Gr  = DIVIDE ( Rev - PY, PY, 0 )
+    RETURN IF ( COALESCE ( Rev, 0 ) = 0, "Filtered Out", FORMAT ( Gr, "+0.0%;-0.0%;0.0%" ) )
+
+// [05. Regional Momentum Cards] Dynamic West revenue formatted in $k (respects Period, Category, and Region slicers).
+West Sales ($k) =
+    VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "West" ) )
+    RETURN "$" & FORMAT ( ROUND ( DIVIDE ( COALESCE ( Rev, 0 ), 1000, 0 ), 0 ), "#,0" ) & "k"
+
+// [05. Regional Momentum Cards] Dynamic West YoY momentum growth label.
+West Momentum % =
+    VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "West" ) )
+    VAR PY  = CALCULATE ( SUM ( Fact_Retail_Sales[PriorYearRevenue] ), KEEPFILTERS ( Dim_Region[Region] = "West" ) )
+    VAR Gr  = DIVIDE ( Rev - PY, PY, 0 )
+    RETURN IF ( COALESCE ( Rev, 0 ) = 0, "Filtered Out", FORMAT ( Gr, "+0.0%;-0.0%;0.0%" ) )
+
+// [05. Regional Momentum Cards] Dynamic South revenue formatted in $k (respects Period, Category, and Region slicers).
+South Sales ($k) =
+    VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "South" ) )
+    RETURN "$" & FORMAT ( ROUND ( DIVIDE ( COALESCE ( Rev, 0 ), 1000, 0 ), 0 ), "#,0" ) & "k"
+
+// [05. Regional Momentum Cards] Dynamic South YoY momentum growth label.
+South Momentum % =
+    VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "South" ) )
+    VAR PY  = CALCULATE ( SUM ( Fact_Retail_Sales[PriorYearRevenue] ), KEEPFILTERS ( Dim_Region[Region] = "South" ) )
+    VAR Gr  = DIVIDE ( Rev - PY, PY, 0 )
+    RETURN IF ( COALESCE ( Rev, 0 ) = 0, "Filtered Out", FORMAT ( Gr, "+0.0%;-0.0%;0.0%" ) )
+
+// [05. Regional Momentum Cards] Dynamic East revenue formatted in $k (respects Period, Category, and Region slicers).
+East Sales ($k) =
+    VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "East" ) )
+    RETURN "$" & FORMAT ( ROUND ( DIVIDE ( COALESCE ( Rev, 0 ), 1000, 0 ), 0 ), "#,0" ) & "k"
+
+// [05. Regional Momentum Cards] Dynamic East YoY momentum growth label.
+East Momentum % =
+    VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "East" ) )
+    VAR PY  = CALCULATE ( SUM ( Fact_Retail_Sales[PriorYearRevenue] ), KEEPFILTERS ( Dim_Region[Region] = "East" ) )
+    VAR Gr  = DIVIDE ( Rev - PY, PY, 0 )
+    RETURN IF ( COALESCE ( Rev, 0 ) = 0, "Filtered Out", FORMAT ( Gr, "+0.0%;-0.0%;0.0%" ) )

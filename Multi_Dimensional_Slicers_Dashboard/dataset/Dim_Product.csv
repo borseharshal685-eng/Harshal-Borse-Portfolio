@@ -1,0 +1,20 @@
+ProductKey,SKU,Item Name,CategoryKey,Category,UnitPrice,CustomerRating,IsFeaturedSKU
+101,SKU-EL-101,Noise-Cancelling Wireless Headphones,1,Electronics,60,4.8,1
+102,SKU-EL-102,Mechanical Coding Keyboard (RGB),1,Electronics,60,4.9,1
+103,SKU-EL-103,4K UltraWide Monitor Dock,1,Electronics,100,4.7,0
+104,SKU-EL-104,Portable NVMe SSD 1TB,1,Electronics,100,4.8,0
+105,SKU-EL-105,Smart Home Hub Controller,1,Electronics,80,4.5,0
+106,SKU-EL-106,Wireless Ergonomic Vertical Mouse,1,Electronics,50,4.6,0
+201,SKU-HK-201,Smart Ergonomic Office Chair,2,Home & Kitchen,130,4.7,1
+202,SKU-HK-202,Precision Espresso Barista Machine,2,Home & Kitchen,150,4.8,0
+203,SKU-HK-203,HEPA Smart Air Purifier Pro,2,Home & Kitchen,120,4.6,0
+204,SKU-HK-204,Digital Convection Air Fryer XL,2,Home & Kitchen,100,4.5,0
+301,SKU-AP-301,Performance Running Shoes,3,Apparel,60,4.6,1
+302,SKU-AP-302,All-Weather Commuter Jacket,3,Apparel,100,4.7,0
+303,SKU-AP-303,Merino Thermal Training Hoodie,3,Apparel,80,4.5,0
+304,SKU-AP-304,Lightweight Travel Backpack 28L,3,Apparel,75,4.6,0
+401,SKU-HB-401,Hydrating Skincare Essentials Set,4,Health & Beauty,35,4.7,1
+402,SKU-HB-402,Deep Tissue Percussion Massager,4,Health & Beauty,100,4.6,0
+403,SKU-HB-403,Botanical Vitamin C Serum Kit,4,Health & Beauty,40,4.5,0
+501,SKU-BM-501,Applied Data Analytics Handbook Set,5,Books & Media,50,4.9,0
+502,SKU-BM-502,Executive BI & SQL Reference Collection,5,Books & Media,50,4.8,0

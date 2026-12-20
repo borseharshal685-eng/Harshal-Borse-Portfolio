@@ -1,0 +1,250 @@
+table _Measures
+	lineageTag: 3fb97af0-561e-423d-8ff2-c157901ce30d
+
+	/// Total retail sales revenue across selected Period, Category, and Region slicers.
+	measure 'Total Revenue' = COALESCE ( SUM ( Fact_Retail_Sales[Revenue] ), 0 )
+		formatString: \$#,0;(\$#,0);\$0
+		displayFolder: 01. Core KPIs
+		lineageTag: 4b468b1f-a224-4bb0-99d9-3ab254c8d8f3
+
+	/// Actual monthly revenue series for Monthly Revenue vs. Target chart.
+	measure Actual = [Total Revenue]
+		formatString: \$#,0;(\$#,0);\$0
+		displayFolder: 01. Core KPIs
+		lineageTag: 841bc6d0-7520-40c2-99f9-de4dad0ecf5b
+
+	/// Total completed order deliveries across active slicers.
+	measure 'Total Orders' = COALESCE ( SUM ( Fact_Retail_Sales[Orders] ), 0 )
+		formatString: #,0
+		displayFolder: 01. Core KPIs
+		lineageTag: 59a593dd-8543-4101-b58f-ee9d629d1677
+
+	/// Average revenue per checkout transaction (Total Revenue / Total Orders).
+	measure 'Avg Order Value' = DIVIDE ( [Total Revenue], [Total Orders], 0 )
+		formatString: \$#,0;(\$#,0);\$0
+		displayFolder: 01. Core KPIs
+		lineageTag: d25e486a-1b1c-4c5d-8321-9ad59d58707c
+
+	/// Total revenue quota / target across active slicers.
+	measure 'Total Target' = COALESCE ( SUM ( Fact_Retail_Sales[TargetRevenue] ), 0 )
+		formatString: \$#,0;(\$#,0);\$0
+		displayFolder: 01. Core KPIs
+		lineageTag: c3d3b3e2-d64d-4984-a7d0-bd83559089fc
+
+	/// Target quota series for Monthly Revenue vs. Target chart.
+	measure Target = [Total Target]
+		formatString: \$#,0;(\$#,0);\$0
+		displayFolder: 01. Core KPIs
+		lineageTag: 17830824-01fd-42fe-90d5-2dfeb21b8bb4
+
+	/// Percentage of revenue quota achieved (Total Revenue / Total Target).
+	measure 'Target Attainment' = DIVIDE ( [Total Revenue], [Total Target], 0 )
+		formatString: 0.0%
+		displayFolder: 01. Core KPIs
+		lineageTag: 58a00886-ec4a-46e8-967f-e8ac29023405
+
+	/// Total product units sold.
+	measure Units = SUM ( Fact_Retail_Sales[UnitsSold] )
+		formatString: #,0
+		displayFolder: 01. Core KPIs
+		lineageTag: c2b5bc1b-dee3-4d8c-9fe0-a958b716e334
+
+	/// Baseline prior-period revenue benchmark.
+	measure 'Prior Period Revenue' = SUM ( Fact_Retail_Sales[PriorPeriodRevenue] )
+		formatString: \$#,0;(\$#,0);\$0
+		displayFolder: 02. Variance & Growth
+		lineageTag: 6e144c70-37aa-4354-8971-5ef62fe71951
+
+	/// Percentage revenue growth vs. previous period (+12.4% baseline).
+	measure 'Revenue vs Prev Period %' = DIVIDE ( [Total Revenue] - [Prior Period Revenue], [Prior Period Revenue], 0 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Variance & Growth
+		lineageTag: 93d89510-6787-4fe2-985f-8fad265a780c
+
+	/// Dollar variance between Actual Revenue and Target Quota.
+	measure 'Revenue Variance to Target' = [Total Revenue] - [Total Target]
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: 02. Variance & Growth
+		lineageTag: 1f8a2c5c-be79-4899-a144-e0f7c4e32bbf
+
+	/// Prior-year regional revenue benchmark for Regional Momentum growth.
+	measure 'Prior Year Revenue' = SUM ( Fact_Retail_Sales[PriorYearRevenue] )
+		formatString: \$#,0;(\$#,0);\$0
+		displayFolder: 02. Variance & Growth
+		lineageTag: da1cb33f-b886-406d-bb76-5275dae2f8cc
+
+	/// Year-over-year regional momentum growth (+14.2% North, +11.8% West, +9.4% South, +6.1% East).
+	measure 'Regional YoY Growth %' = DIVIDE ( [Total Revenue] - [Prior Year Revenue], [Prior Year Revenue], 0 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Variance & Growth
+		lineageTag: 20fdda5a-7ac5-455b-8716-7b7bab4183c8
+
+	/// Category revenue contribution percentage within selected Period and Region.
+	measure 'Category Share %' =
+			VAR CatRev = SUM ( Fact_Retail_Sales[Revenue] )
+			VAR TotalAcrossCats = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), ALL ( Dim_Category ) )
+			RETURN DIVIDE ( CatRev, TotalAcrossCats, 0 )
+		formatString: 0%
+		displayFolder: 03. Shares & Rankings
+		lineageTag: 45edf342-de49-4f70-b034-936cd8d22604
+
+	/// Product line-item revenue used in Top-Performing Product Line Items table.
+	measure 'Product Revenue' = SUM ( Fact_Retail_Sales[Revenue] )
+		formatString: \$#,0;(\$#,0);\$0
+		displayFolder: 03. Shares & Rankings
+		lineageTag: 27d52cce-32ed-4d42-bafb-11773009e51c
+
+	/// Dynamic dense rank of products by revenue within active slicer context.
+	measure 'Product Rank Number' =
+			IF (
+			    NOT ISBLANK ( [Product Revenue] ) && [Product Revenue] > 0,
+			    RANKX (
+			        ALLSELECTED ( Dim_Product[ProductKey], Dim_Product[Item Name], Dim_Product[Category], Dim_Product[CustomerRating] ),
+			        [Product Revenue],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		displayFolder: 03. Shares & Rankings
+		lineageTag: c11fc5ae-1e63-44b2-96fc-418615b0b4b0
+
+	/// Formatted rank badge (#1 .. #5) matching portfolio SKU table.
+	measure Rank = VAR r = [Product Rank Number] RETURN IF ( NOT ISBLANK ( r ), "#" & FORMAT ( r, "0" ) )
+		formatString: @
+		displayFolder: 03. Shares & Rankings
+		lineageTag: 7d177bca-e6df-40c4-8991-361b7b5a9c20
+
+	/// Formatted star rating (★ 4.8) matching portfolio SKU table.
+	measure Rating =
+			VAR r = AVERAGE ( Dim_Product[CustomerRating] )
+			RETURN IF ( NOT ISBLANK ( r ) && [Product Revenue] > 0, UNICHAR ( 9733 ) & " " & FORMAT ( r, "0.0" ) )
+		formatString: @
+		displayFolder: 03. Shares & Rankings
+		lineageTag: 4427c922-4441-4afb-9912-6d491424ff91
+
+	/// Dynamic sub-label on Total Revenue KPI card.
+	measure 'Revenue Growth Callout' =
+			VAR g = [Revenue vs Prev Period %]
+			RETURN IF ( g >= 0, UNICHAR ( 8599 ) & " " & FORMAT ( g, "+0.0%;-0.0%;0.0%" ) & " vs Prev Period", UNICHAR ( 8600 ) & " " & FORMAT ( g, "+0.0%;-0.0%;0.0%" ) & " vs Prev Period" )
+		formatString: @
+		displayFolder: 04. Dynamic UI Callouts
+		lineageTag: 177e4ed4-2423-43fd-9efb-f67c7d712654
+
+	/// Sub-label on Total Orders KPI card.
+	measure 'Orders Callout' = "Completed Deliveries"
+		formatString: @
+		displayFolder: 04. Dynamic UI Callouts
+		lineageTag: 4d14afd3-3035-4f38-b83a-e16709210910
+
+	/// Sub-label on Avg Order Value KPI card.
+	measure 'AOV Callout' = "Per checkout transaction"
+		formatString: @
+		displayFolder: 04. Dynamic UI Callouts
+		lineageTag: f5b5b697-f0e8-40d7-a92e-fad34ffba584
+
+	/// Dynamic Target quota sub-label on Target Attainment KPI card.
+	measure 'Target Callout' = "Target: " & FORMAT ( [Total Target], "$#,0" )
+		formatString: @
+		displayFolder: 04. Dynamic UI Callouts
+		lineageTag: a3258a79-e295-48fd-a52b-2ce2def7d216
+
+	/// Dynamic header badge showing count of top SKUs displayed.
+	measure 'High Velocity SKU Badge' =
+			VAR ActiveProducts = COUNTROWS ( FILTER ( VALUES ( Dim_Product[ProductKey] ), [Product Revenue] > 0 ) )
+			VAR ShownCount = MIN ( 5, COALESCE ( ActiveProducts, 0 ) )
+			RETURN FORMAT ( ShownCount, "0" ) & " High Velocity SKUs"
+		formatString: @
+		displayFolder: 04. Dynamic UI Callouts
+		lineageTag: 5caac9b6-7e3c-4dc1-aa96-eb3dab195c2f
+
+	/// Dynamic North revenue formatted in $k (respects Period, Category, and Region slicers).
+	measure 'North Sales ($k)' =
+			VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "North" ) )
+			RETURN "$" & FORMAT ( ROUND ( DIVIDE ( COALESCE ( Rev, 0 ), 1000, 0 ), 0 ), "#,0" ) & "k"
+		formatString: @
+		displayFolder: 05. Regional Momentum Cards
+		lineageTag: 543e35a1-e643-4406-b1df-066d887a0adf
+
+	/// Dynamic North YoY momentum growth label.
+	measure 'North Momentum %' =
+			VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "North" ) )
+			VAR PY  = CALCULATE ( SUM ( Fact_Retail_Sales[PriorYearRevenue] ), KEEPFILTERS ( Dim_Region[Region] = "North" ) )
+			VAR Gr  = DIVIDE ( Rev - PY, PY, 0 )
+			RETURN IF ( COALESCE ( Rev, 0 ) = 0, "Filtered Out", FORMAT ( Gr, "+0.0%;-0.0%;0.0%" ) )
+		formatString: @
+		displayFolder: 05. Regional Momentum Cards
+		lineageTag: bf03c42e-c81d-49d5-9121-b0322dc2df3d
+
+	/// Dynamic West revenue formatted in $k (respects Period, Category, and Region slicers).
+	measure 'West Sales ($k)' =
+			VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "West" ) )
+			RETURN "$" & FORMAT ( ROUND ( DIVIDE ( COALESCE ( Rev, 0 ), 1000, 0 ), 0 ), "#,0" ) & "k"
+		formatString: @
+		displayFolder: 05. Regional Momentum Cards
+		lineageTag: 042e05ab-a83c-4e1f-b815-375437883ad4
+
+	/// Dynamic West YoY momentum growth label.
+	measure 'West Momentum %' =
+			VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "West" ) )
+			VAR PY  = CALCULATE ( SUM ( Fact_Retail_Sales[PriorYearRevenue] ), KEEPFILTERS ( Dim_Region[Region] = "West" ) )
+			VAR Gr  = DIVIDE ( Rev - PY, PY, 0 )
+			RETURN IF ( COALESCE ( Rev, 0 ) = 0, "Filtered Out", FORMAT ( Gr, "+0.0%;-0.0%;0.0%" ) )
+		formatString: @
+		displayFolder: 05. Regional Momentum Cards
+		lineageTag: d74b5e9b-f02c-4561-bb24-a2b859c8c679
+
+	/// Dynamic South revenue formatted in $k (respects Period, Category, and Region slicers).
+	measure 'South Sales ($k)' =
+			VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "South" ) )
+			RETURN "$" & FORMAT ( ROUND ( DIVIDE ( COALESCE ( Rev, 0 ), 1000, 0 ), 0 ), "#,0" ) & "k"
+		formatString: @
+		displayFolder: 05. Regional Momentum Cards
+		lineageTag: 530f72bb-84aa-418a-9569-77e1bcad3b97
+
+	/// Dynamic South YoY momentum growth label.
+	measure 'South Momentum %' =
+			VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "South" ) )
+			VAR PY  = CALCULATE ( SUM ( Fact_Retail_Sales[PriorYearRevenue] ), KEEPFILTERS ( Dim_Region[Region] = "South" ) )
+			VAR Gr  = DIVIDE ( Rev - PY, PY, 0 )
+			RETURN IF ( COALESCE ( Rev, 0 ) = 0, "Filtered Out", FORMAT ( Gr, "+0.0%;-0.0%;0.0%" ) )
+		formatString: @
+		displayFolder: 05. Regional Momentum Cards
+		lineageTag: 3c7a9cac-846e-4363-9354-c373bb96c1fd
+
+	/// Dynamic East revenue formatted in $k (respects Period, Category, and Region slicers).
+	measure 'East Sales ($k)' =
+			VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "East" ) )
+			RETURN "$" & FORMAT ( ROUND ( DIVIDE ( COALESCE ( Rev, 0 ), 1000, 0 ), 0 ), "#,0" ) & "k"
+		formatString: @
+		displayFolder: 05. Regional Momentum Cards
+		lineageTag: 135a8cf2-c394-4a5e-852a-78e7836a5b40
+
+	/// Dynamic East YoY momentum growth label.
+	measure 'East Momentum %' =
+			VAR Rev = CALCULATE ( SUM ( Fact_Retail_Sales[Revenue] ), KEEPFILTERS ( Dim_Region[Region] = "East" ) )
+			VAR PY  = CALCULATE ( SUM ( Fact_Retail_Sales[PriorYearRevenue] ), KEEPFILTERS ( Dim_Region[Region] = "East" ) )
+			VAR Gr  = DIVIDE ( Rev - PY, PY, 0 )
+			RETURN IF ( COALESCE ( Rev, 0 ) = 0, "Filtered Out", FORMAT ( Gr, "+0.0%;-0.0%;0.0%" ) )
+		formatString: @
+		displayFolder: 05. Regional Momentum Cards
+		lineageTag: 50316ec2-3207-4574-b378-249220aef230
+
+	column MeasureGroup
+		dataType: string
+		isHidden
+		lineageTag: d3d7c596-0bf1-4e73-ab13-14c12b3921c3
+		summarizeBy: none
+		sourceColumn: MeasureGroup
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [MeasureGroup = text], {{"Retail Analytics Command Center"}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

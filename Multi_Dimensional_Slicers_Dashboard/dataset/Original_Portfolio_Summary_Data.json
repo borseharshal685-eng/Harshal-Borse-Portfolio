@@ -1,0 +1,249 @@
+{
+  "source": "src/data/portfolioData.ts -> PORTFOLIO_DATA.sampleDashboard",
+  "disclaimer": "Illustrative Demo Data — Not Real Business Data",
+  "timePeriods": [
+    "All Time",
+    "Q1 (Jan - Mar)",
+    "Q2 (Apr - Jun)",
+    "Q3 (Jul - Sep)",
+    "Q4 (Oct - Dec)"
+  ],
+  "categories": [
+    "All Categories",
+    "Electronics",
+    "Home & Kitchen",
+    "Apparel",
+    "Health & Beauty",
+    "Books & Media"
+  ],
+  "regions": [
+    "All Regions",
+    "North",
+    "South",
+    "East",
+    "West"
+  ],
+  "monthlyData": [
+    {
+      "monthNum": 1,
+      "month": "Jan",
+      "revenue": 42500,
+      "orders": 380,
+      "target": 40000,
+      "quarter": "Q1",
+      "period": "Q1 (Jan - Mar)"
+    },
+    {
+      "monthNum": 2,
+      "month": "Feb",
+      "revenue": 39800,
+      "orders": 345,
+      "target": 40000,
+      "quarter": "Q1",
+      "period": "Q1 (Jan - Mar)"
+    },
+    {
+      "monthNum": 3,
+      "month": "Mar",
+      "revenue": 47200,
+      "orders": 412,
+      "target": 42000,
+      "quarter": "Q1",
+      "period": "Q1 (Jan - Mar)"
+    },
+    {
+      "monthNum": 4,
+      "month": "Apr",
+      "revenue": 51300,
+      "orders": 460,
+      "target": 45000,
+      "quarter": "Q2",
+      "period": "Q2 (Apr - Jun)"
+    },
+    {
+      "monthNum": 5,
+      "month": "May",
+      "revenue": 56900,
+      "orders": 495,
+      "target": 48000,
+      "quarter": "Q2",
+      "period": "Q2 (Apr - Jun)"
+    },
+    {
+      "monthNum": 6,
+      "month": "Jun",
+      "revenue": 54100,
+      "orders": 470,
+      "target": 50000,
+      "quarter": "Q2",
+      "period": "Q2 (Apr - Jun)"
+    },
+    {
+      "monthNum": 7,
+      "month": "Jul",
+      "revenue": 62400,
+      "orders": 530,
+      "target": 55000,
+      "quarter": "Q3",
+      "period": "Q3 (Jul - Sep)"
+    },
+    {
+      "monthNum": 8,
+      "month": "Aug",
+      "revenue": 59800,
+      "orders": 510,
+      "target": 56000,
+      "quarter": "Q3",
+      "period": "Q3 (Jul - Sep)"
+    },
+    {
+      "monthNum": 9,
+      "month": "Sep",
+      "revenue": 64100,
+      "orders": 560,
+      "target": 60000,
+      "quarter": "Q3",
+      "period": "Q3 (Jul - Sep)"
+    },
+    {
+      "monthNum": 10,
+      "month": "Oct",
+      "revenue": 68900,
+      "orders": 590,
+      "target": 65000,
+      "quarter": "Q4",
+      "period": "Q4 (Oct - Dec)"
+    },
+    {
+      "monthNum": 11,
+      "month": "Nov",
+      "revenue": 84200,
+      "orders": 740,
+      "target": 75000,
+      "quarter": "Q4",
+      "period": "Q4 (Oct - Dec)"
+    },
+    {
+      "monthNum": 12,
+      "month": "Dec",
+      "revenue": 91500,
+      "orders": 810,
+      "target": 80000,
+      "quarter": "Q4",
+      "period": "Q4 (Oct - Dec)"
+    }
+  ],
+  "categoryData": [
+    {
+      "key": 1,
+      "category": "Electronics",
+      "revenue": 268400,
+      "percentage": 37,
+      "color": "#38BDF8"
+    },
+    {
+      "key": 2,
+      "category": "Home & Kitchen",
+      "revenue": 162100,
+      "percentage": 22,
+      "color": "#818CF8"
+    },
+    {
+      "key": 3,
+      "category": "Apparel",
+      "revenue": 137800,
+      "percentage": 19,
+      "color": "#22C55E"
+    },
+    {
+      "key": 4,
+      "category": "Health & Beauty",
+      "revenue": 96300,
+      "percentage": 13,
+      "color": "#F59E0B"
+    },
+    {
+      "key": 5,
+      "category": "Books & Media",
+      "revenue": 58100,
+      "percentage": 9,
+      "color": "#EC4899"
+    }
+  ],
+  "regionalData": [
+    {
+      "key": 1,
+      "region": "North",
+      "sales": 225600,
+      "share": "31%",
+      "growthPct": 14.2,
+      "sort": 1
+    },
+    {
+      "key": 2,
+      "region": "West",
+      "sales": 204300,
+      "share": "28%",
+      "growthPct": 11.8,
+      "sort": 2
+    },
+    {
+      "key": 3,
+      "region": "South",
+      "sales": 181900,
+      "share": "25%",
+      "growthPct": 9.4,
+      "sort": 3
+    },
+    {
+      "key": 4,
+      "region": "East",
+      "sales": 110900,
+      "share": "16%",
+      "growthPct": 6.1,
+      "sort": 4
+    }
+  ],
+  "topProducts": [
+    {
+      "rank": 1,
+      "name": "Noise-Cancelling Wireless Headphones",
+      "category": "Electronics",
+      "units": 1420,
+      "revenue": 85200,
+      "rating": 4.8
+    },
+    {
+      "rank": 2,
+      "name": "Smart Ergonomic Office Chair",
+      "category": "Home & Kitchen",
+      "units": 530,
+      "revenue": 68900,
+      "rating": 4.7
+    },
+    {
+      "rank": 3,
+      "name": "Mechanical Coding Keyboard (RGB)",
+      "category": "Electronics",
+      "units": 980,
+      "revenue": 58800,
+      "rating": 4.9
+    },
+    {
+      "rank": 4,
+      "name": "Performance Running Shoes",
+      "category": "Apparel",
+      "units": 750,
+      "revenue": 45000,
+      "rating": 4.6
+    },
+    {
+      "rank": 5,
+      "name": "Hydrating Skincare Essentials Set",
+      "category": "Health & Beauty",
+      "units": 1100,
+      "revenue": 38500,
+      "rating": 4.7
+    }
+  ]
+}

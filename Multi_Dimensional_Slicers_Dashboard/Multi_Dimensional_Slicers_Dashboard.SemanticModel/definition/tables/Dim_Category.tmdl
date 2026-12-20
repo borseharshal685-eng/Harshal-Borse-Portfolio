@@ -1,0 +1,49 @@
+table Dim_Category
+	lineageTag: 8381881e-c818-4b44-987c-41120156197d
+
+	column CategoryKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 24aa4b79-763e-4ed6-98d3-6b9f84b66bba
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+	column Category
+		dataType: string
+		lineageTag: 7291b800-5200-4b78-88bf-31affdcfa984
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: CategorySort
+
+	column CategorySort
+		dataType: int64
+		isHidden
+		lineageTag: c6c41205-2313-42c0-98e4-4cc390b66795
+		summarizeBy: none
+		sourceColumn: CategorySort
+
+	column ThemeColor
+		dataType: string
+		isHidden
+		lineageTag: 10b22568-dfa8-457d-873f-2046c92332e4
+		summarizeBy: none
+		sourceColumn: ThemeColor
+
+	column PortfolioDisplayPct
+		dataType: int64
+		isHidden
+		lineageTag: 27cc5b43-3a67-44bc-ba9f-cf009b743a50
+		summarizeBy: none
+		sourceColumn: PortfolioDisplayPct
+
+	partition Dim_Category = m
+		mode: import
+		source =
+				let
+				    // Source data derived from portfolio sampleDashboard (Dim_Category.csv)
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("HcxBCoMwFIThq4QJuHqLNjE0WTZWKZSeQFwEG1BqjWi66O1L3vbnm+l7nEFolzjmPa3zeIC4SG39rbMg6AsG6qFAuKdPFJV4zHmc4griKO3ZNiyVYqlBuG5b2ONS5oUo1RjTlmvHpC5nMSx5EpXwMXzzD8RVdsa1J1+oZmpA8Cm9D1GJZ3zNAcRNtk1tnQPBYRj+", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"CategoryKey" = _t, #"Category" = _t, #"CategorySort" = _t, #"ThemeColor" = _t, #"PortfolioDisplayPct" = _t]),
+				    ChangedTypes = Table.TransformColumnTypes(Source, {{"CategoryKey", Int64.Type}, {"Category", type text}, {"CategorySort", Int64.Type}, {"ThemeColor", type text}, {"PortfolioDisplayPct", Int64.Type}})
+				in
+				    ChangedTypes
+
