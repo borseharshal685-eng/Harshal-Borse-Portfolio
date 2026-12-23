@@ -31,7 +31,7 @@ export const About: React.FC = () => {
             About Harshal Borse
           </h2>
           <p className="text-slate-400 text-sm sm:text-base">
-            Data Analyst | Business Analyst turning raw data into KPI reports and actionable business insights.
+            Data Analyst turning raw data into KPI reports and actionable business insights.
           </p>
         </div>
 

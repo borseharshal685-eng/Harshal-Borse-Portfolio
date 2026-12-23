@@ -14,6 +14,7 @@ export interface ProjectItem {
   category: string;
   technologies: string[];
   description: string;
+  bullets?: string[];
   keyOutcome: string;
   githubUrl?: string;
   demoUrl?: string;
@@ -66,8 +67,8 @@ export interface DataJourneyStep {
 export const PORTFOLIO_DATA = {
   personal: {
     name: "Harshal Borse",
-    roleHeadline: "Data Analyst | Business Analyst",
-    tagline: "Data Analyst | Business Analyst | Python | SQL | Excel | Power BI | DAX",
+    roleHeadline: "Data Analyst",
+    tagline: "Data Analyst | Python | SQL | Microsoft Excel | Power BI | DAX",
     subHeadline: "Turning raw data into KPI reports and actionable business insights.",
     email: "borseharsha1685@gmail.com",
     location: "Nashik, India",
@@ -170,10 +171,10 @@ export const PORTFOLIO_DATA = {
   ] as DataJourneyStep[],
 
   aboutProfile: {
-    role: "Data Analyst | Business Analyst",
-    focus: "Data Analytics + Business Intelligence",
-    tools: "Python • SQL • Excel • Power BI • DAX",
-    interest: "Entry-level Data Analyst / Business Analyst Roles",
+    role: "Data Analyst",
+    focus: "Data Cleaning • EDA • Power BI Dashboards",
+    tools: "Python (Pandas, NumPy) • SQL • Excel • Power BI • DAX",
+    interest: "Entry-level Data Analyst or Business Analyst Role",
   },
 
   skillGroups: [
@@ -266,7 +267,7 @@ export const PORTFOLIO_DATA = {
     {
       id: "snorkel-ai",
       organization: "Snorkel AI",
-      role: "AI Data Development",
+      role: "AI Data Development (Project)",
       duration: "",
       location: "",
       type: "Project",
@@ -288,39 +289,48 @@ export const PORTFOLIO_DATA = {
     {
       id: "hr-attrition-dashboard",
       name: "HR Analytics & Employee Attrition Dashboard",
-      category: "Business Intelligence & HR Analytics",
-      technologies: ["Power BI", "DAX", "KPI Cards", "IBM HR Dataset"],
-      description: "An HR dashboard built on the IBM HR dataset (1,470 employees) covering demographics, salary trends and attrition.",
+      category: "Power BI, DAX",
+      technologies: ["Power BI", "DAX"],
+      description: "Built an HR dashboard on the IBM HR dataset (1,470 employees) covering demographics, salary trends and attrition.",
+      bullets: [
+        "Built an HR dashboard on the IBM HR dataset (1,470 employees) covering demographics, salary trends and attrition.",
+        "Designed KPI cards and DAX measures comparing attrition by department, role, age, salary, overtime and tenure.",
+        "Identified high-attrition departments and overtime-linked risk factors to guide HR retention decisions.",
+      ],
       keyOutcome: "Identified high-attrition departments and overtime-linked risk factors to guide HR retention decisions.",
       githubUrl: "https://github.com/borseharshal685-eng",
       badge: "Power BI Dashboard",
       caseStudy: {
-        problem: "HR teams need clear visibility into employee demographics, salary trends and attrition drivers to make informed retention decisions.",
-        dataInput: "IBM HR dataset covering 1,470 employees, including department, role, age, salary, overtime and tenure attributes.",
-        technology: "Power BI, DAX measures and KPI cards.",
-        process: "Built an HR dashboard covering demographics, salary trends and attrition, then designed KPI cards and DAX measures to compare attrition across employee segments.",
+        problem: "Understanding employee demographics, salary trends and attrition factors across departments and roles to support HR retention decisions.",
+        dataInput: "IBM HR dataset (1,470 employees) covering department, role, age, salary, overtime and tenure.",
+        technology: "Power BI, DAX",
+        process: "Built an HR dashboard on the IBM HR dataset (1,470 employees) covering demographics, salary trends and attrition.",
         analysis: "Designed KPI cards and DAX measures comparing attrition by department, role, age, salary, overtime and tenure.",
         result: "Identified high-attrition departments and overtime-linked risk factors to guide HR retention decisions.",
-        keyInsights: "High-attrition departments and overtime-linked risk factors indicate where HR retention efforts should be focused.",
+        keyInsights: "High-attrition departments and overtime-linked risk factors surfaced to guide HR retention decisions.",
       },
     },
     {
       id: "sevasetu",
       name: "Seva Setu – NGO & Donation Platform",
-      category: "Full-Stack Web Development",
-      technologies: ["SQL", "Full-Stack Web Development", "Fund-Utilization Dashboards", "Role-Based Access Control"],
-      description: "A donation platform designed to digitize NGO operations, volunteer coordination and beneficiary tracking.",
+      category: "SQL, Full-Stack Web Development",
+      technologies: ["SQL", "Full-Stack Web Development"],
+      description: "Designed a donation platform to digitize NGO operations, volunteer coordination and beneficiary tracking.",
+      bullets: [
+        "Designed a donation platform to digitize NGO operations, volunteer coordination and beneficiary tracking.",
+        "Implemented fund-utilization dashboards and role-based access control, improving transparency and accountability.",
+      ],
       keyOutcome: "Implemented fund-utilization dashboards and role-based access control, improving transparency and accountability.",
       githubUrl: "https://github.com/borseharshal685-eng",
       badge: "Full-Stack Platform",
       caseStudy: {
-        problem: "NGO operations, volunteer coordination and beneficiary tracking need to be digitized, with transparent visibility into how funds are utilized.",
-        dataInput: "NGO operations, donation, volunteer and beneficiary records.",
-        technology: "SQL and full-stack web development.",
+        problem: "Digitizing NGO operations, volunteer coordination and beneficiary tracking while improving transparency and accountability.",
+        dataInput: "NGO operations, volunteer coordination, beneficiary tracking and fund-utilization data.",
+        technology: "SQL, Full-Stack Web Development",
         process: "Designed a donation platform to digitize NGO operations, volunteer coordination and beneficiary tracking.",
-        analysis: "Implemented fund-utilization dashboards and role-based access control across the platform.",
-        result: "Fund-utilization dashboards and role-based access control improved transparency and accountability.",
-        keyInsights: "Digitizing NGO operations with transparent fund-utilization reporting strengthens accountability.",
+        analysis: "Implemented fund-utilization dashboards and role-based access control across platform operations.",
+        result: "Improved transparency and accountability through fund-utilization dashboards and role-based access control.",
+        keyInsights: "Fund-utilization dashboards and role-based access control strengthen NGO operational transparency and accountability.",
       },
     },
   ] as ProjectItem[],
@@ -347,19 +357,19 @@ export const PORTFOLIO_DATA = {
     {
       title: "Deloitte Data Analytics Job Simulation",
       issuer: "Forage",
-      focus: "Data analysis and forensic technology tasks.",
+      focus: "Data analysis and forensic technology tasks",
       date: "Nov 2026",
     },
     {
       title: "Excel Skills Job Simulation",
       issuer: "Forage",
-      focus: "Data analysis, charts, dashboards and task automation in Excel.",
+      focus: "Data analysis, charts, dashboards and task automation in Excel",
       date: "Oct 2026",
     },
     {
       title: "Core Java – Course & Project Development",
       issuer: "Smart India Institute, Yeola",
-      focus: "Core Java course and project development.",
+      focus: "",
       date: "Mar 2026",
     },
   ],

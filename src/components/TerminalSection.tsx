@@ -17,7 +17,7 @@ export const TerminalSection: React.FC = () => {
 
   const defaultSequence = [
     { cmd: 'whoami', out: 'Harshal Borse' },
-    { cmd: 'role', out: 'Data Analyst | Business Analyst' },
+    { cmd: 'role', out: 'Data Analyst' },
     { cmd: 'skills', out: 'Python • SQL • Excel • Power BI • DAX' },
     { cmd: 'focus', out: 'Data Analytics + Business Intelligence' },
     { cmd: 'status', out: 'System Operational // Open to Data Analyst & Business Analyst Roles' },

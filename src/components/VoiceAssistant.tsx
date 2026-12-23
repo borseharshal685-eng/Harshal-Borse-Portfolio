@@ -156,7 +156,7 @@ export const VoiceAssistant: React.FC<VoiceAssistantProps> = ({
         setStatusMessage('Navigating to About section');
         scrollToId('#about');
         speakResponse(
-          'Harshal Borse is a Data Analyst and Business Analyst skilled in Python, SQL, Excel, Power BI and DAX, with internship experience at NetLeap IT Solutions and AI data development project work with Snorkel AI.'
+          'Harshal Borse is a Data Analyst skilled in Python, SQL, Microsoft Excel, Power BI and DAX, with internship experience at NetLeap IT Solutions and AI data development project work with Snorkel AI.'
         );
         return;
       }

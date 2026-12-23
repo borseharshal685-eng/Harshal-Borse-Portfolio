@@ -101,9 +101,11 @@ export const Education: React.FC = () => {
                       <p className="text-xs font-mono text-sky-400 mt-1">
                         {cert.issuer}
                       </p>
-                      <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                        {cert.focus}
-                      </p>
+                      {cert.focus && (
+                        <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                          {cert.focus}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>

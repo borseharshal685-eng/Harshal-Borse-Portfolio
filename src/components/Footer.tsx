@@ -20,7 +20,7 @@ export const Footer: React.FC = () => {
               HARSHAL BORSE
             </div>
             <div className="text-xs font-mono text-sky-400">
-              Data Analyst | Business Analyst
+              Data Analyst
             </div>
             <div className="text-[11px] font-mono text-slate-500">
               Python • SQL • Excel • Power BI • DAX

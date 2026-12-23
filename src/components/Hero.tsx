@@ -59,7 +59,7 @@ export const Hero: React.FC = () => {
               </h1>
               
               <div className="text-2xl sm:text-3xl font-mono font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-emerald-400">
-                DATA ANALYST | BUSINESS ANALYST
+                DATA ANALYST
               </div>
             </div>
 
@@ -189,7 +189,7 @@ export const Hero: React.FC = () => {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-mono text-slate-400">PRIMARY_ROLE</span>
-                    <span className="text-xs font-mono font-semibold text-slate-200">Data Analyst | Business Analyst</span>
+                    <span className="text-xs font-mono font-semibold text-slate-200">Data Analyst</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-mono text-slate-400">EXPERIENCE</span>
