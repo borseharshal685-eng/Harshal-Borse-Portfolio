@@ -93,12 +93,20 @@ The website currently includes a placeholder card for a future data analysis / B
 
 ## Technology Stack
 
-- **Frontend:** HTML5, CSS3, JavaScript
-- **Styling:** Tailwind CSS (CDN) and custom CSS
-- **Icons:** Lucide Icons
-- **Fonts:** Google Fonts (Inter and JetBrains Mono)
-- **Development tooling:** Node.js, npm, Vite, TypeScript configuration/source files
-- **Deployment:** Netlify
+- React 18
+- TypeScript
+- Tailwind CSS
+- Vite
+- Framer Motion
+- Lucide React
+- JavaScript
+- HTML5 & CSS3
+- Power BI
+- DAX
+- Microsoft Excel
+- Python
+- SQL
+- Deployment: Netlify
 
 ## Run Locally
 
@@ -140,10 +148,11 @@ Download my resume from the [Live Portfolio](https://harshal-borse-portfolio.net
 
 ## Contact
 
-- **Email:** [harshalborse1809@gmail.com](mailto:harshalborse1809@gmail.com)
-- **LinkedIn:** [linkedin.com/in/harshalborse-2766263b0](https://www.linkedin.com/in/harshalborse-2766263b0/)
-- **GitHub:** [github.com/harshalborse](https://github.com/harshalborse)
-- **Location:** Nashik, India
+- Email: borseharsha1685@gmail.com
+- LinkedIn: https://www.linkedin.com/in/harshal-borse1809
+- GitHub: https://github.com/borseharshal685-eng
+- Location: Nashik, India
+- Portfolio: https://harshal-borse-portfolio.netlify.app/
 
 ---
 
