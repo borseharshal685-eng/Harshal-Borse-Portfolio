@@ -12,7 +12,7 @@ A responsive personal portfolio showcasing my background in **data analysis, bus
 
 ## Portfolio Preview
 
-![Harshal Borse Portfolio Homepage](assets/portfolio-homepage.webp)
+![Harshal Borse Portfolio Homepage](portfolio-homepage.webp)
 
 ---
 
@@ -35,14 +35,22 @@ I am interested in **Data Analyst, Business Intelligence, and AI data evaluation
 
 ## Professional Experience
 
-### Data Development Contractor (Internship Level) — Snorkel AI
-**January 2026 – March 2026 · Remote**
+### Data Analytics Intern — NetLeap IT Solutions
+**June 2026 – December 2026**
 
-- Performed exploratory analysis on training datasets used in RLHF workflows.
-- Supported structured data-labeling workflows and prepared visualizations for research teams.
-- Curated and validated benchmark datasets for TerminalBench coding-task evaluation.
-- Participated in dataset review cycles, focusing on annotation consistency and data integrity.
-- Contributed to data workflows supporting model-alignment and training activities.
+- Performed Exploratory Data Analysis (EDA).
+- Cleaned and transformed datasets.
+- Developed interactive Power BI dashboards.
+- Used SQL and Excel for data analysis.
+- Created KPI reports and business insights.
+
+### AI Data Development — Snorkel AI
+**Project Experience**
+
+- Worked on AI data annotation.
+- Evaluated LLM responses.
+- Contributed to RLHF datasets.
+- Performed data quality checks.
 
 ## Projects
 
