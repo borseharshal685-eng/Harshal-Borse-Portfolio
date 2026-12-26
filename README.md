@@ -1,66 +1,161 @@
-# Harshal Borse — Data Analyst Portfolio & Voice-First AI Assistant
+# Harshal Borse | Data Analyst Portfolio
 
-A modern, high-performance personal portfolio website for **Harshal Borse** built with **React, TypeScript, Tailwind CSS, and Framer Motion**, featuring an interactive **Voice-First AI Assistant** powered by the Web Speech API.
+<p align="center">
+  <a href="https://harshal-borse-portfolio.netlify.app/">View Live Portfolio</a> ·
+  <a href="https://www.linkedin.com/in/harshalborse-2766263b0/">LinkedIn</a> ·
+  <a href="https://github.com/harshalborse">GitHub</a>
+</p>
 
----
+A responsive personal portfolio showcasing my background in **data analysis, business intelligence, data quality, and AI dataset evaluation**. The website brings together my skills, professional experience, selected project work, an interactive retail analytics dashboard, education, resume, and contact information.
 
-## 👤 Personal Information
-- **Name:** Harshal Borse
-- **Role:** Data Analyst
-- **Email:** [harshalborse1809@gmail.com](mailto:harshalborse1809@gmail.com)
-- **LinkedIn:** [linkedin.com/in/harshal-borse1809](https://www.linkedin.com/in/harshal-borse1809)
-- **Core Skills:** Python, SQL, Excel (Advanced), Power BI, Exploratory Data Analysis (EDA)
-- **Profile Image:** Authentic, professionally framed portrait in the Hero section (`/images/harshal_borse_hero_blended.jpg`)
+> **Live website:** [harshal-borse-portfolio.netlify.app](https://harshal-borse-portfolio.netlify.app/)
 
----
+## Portfolio Preview
 
-## 🎙️ Voice-Only AI Portfolio Assistant
-
-The portfolio includes a voice assistant with **ONE prominent microphone orb** in the Hero section, plus a persistent floating orb in the bottom-right corner.
-
-### Available Voice Commands
-Visitors can speak (or tap) the following voice commands:
-- `"Tell me about Harshal"` → Navigates to About & speaks professional summary.
-- `"Show my skills"` → Scrolls to Skills & speaks core analytical competencies (Python, SQL, Excel, Power BI).
-- `"Show projects"` → Scrolls to Projects & speaks highlights.
-- `"Show experience"` → Scrolls to Experience & describes Snorkel AI RLHF contributions.
-- `"Show resume"` → Scrolls to Resume section with in-browser preview and download.
-- `"Contact Harshal"` → Scrolls to Contact section with direct email and form.
-- `"Open LinkedIn"` → Opens Harshal's LinkedIn profile in a new tab.
-- `"Go home"` → Smoothly scrolls back to top.
-
-### Voice-First Architecture
-- **Voice Input:** Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`)
-- **Voice Output:** Web Speech Synthesis (`window.speechSynthesis`)
-- **Visual Feedback:** Concentric animated sonic rings during listening, multi-bar audio equalizer during speaking, and recognized command confirmation pills.
-- **No Text Chat Window:** Pure voice-first interaction without cluttering chat boxes.
+![Harshal Borse Portfolio Homepage](portfolio-homepage.webp)
 
 ---
 
-## 📑 Portfolio Sections
-1. **Hero:** Authentic portrait photo, Harshal Borse, Data Analyst, short introduction, action CTAs, and prominent Voice Assistant Orb.
-2. **About:** Narrative profile, analytical pillars, and Snorkel AI model alignment background.
-3. **Skills:** Categorized skills matrix highlighting Python, SQL, Excel, and Power BI with search and filter tabs.
-4. **Projects:** Real-world data analytics projects (Retail Sales BI Dashboard, SevaSetu Donation Platform, AI Evaluation Benchmarks).
-5. **Experience:** Snorkel AI Data Development Contractor role, RLHF alignment, and TerminalBench curation.
-6. **Resume:** Direct PDF download (`Harshal_Borse_Resume.pdf`, 825 KB) & in-browser modal previewer.
-7. **Contact:** Direct email (`harshalborse1809@gmail.com`), LinkedIn, location, and verified inquiry form.
+## About Me
 
----
+I am **Harshal Borse**, a Data Analyst focused on exploring data, maintaining dataset quality, and communicating insights through structured reports and dashboards. My toolkit includes Python, SQL, Excel, and Power BI, alongside experience with benchmark dataset curation and RLHF-related data workflows.
 
-## 🚀 How to Run Locally
+I am interested in **Data Analyst, Business Intelligence, and AI data evaluation** opportunities.
 
-### Start Development Server
+## Skills
+
+| Area | Skills |
+|---|---|
+| Programming | Python, SQL, Core Java, C++ |
+| Data Analysis | Exploratory Data Analysis (EDA), statistical reporting, trend research, structured data workflows |
+| Databases | SQL querying, relational schemas, joins, data aggregation, data validation |
+| BI & Visualization | Power BI, Advanced Microsoft Excel, dashboard development, data visualization |
+| AI & Data Quality | RLHF workflows, benchmark dataset curation, model evaluation, data annotation |
+| Work Practices | Agile/Scrum, technical reporting, workflow optimization, collaboration |
+
+## Professional Experience
+
+### Data Analytics Intern — NetLeap IT Solutions
+**June 2026 – December 2026**
+
+- Performed Exploratory Data Analysis (EDA).
+- Cleaned and transformed datasets.
+- Developed interactive Power BI dashboards.
+- Used SQL and Excel for data analysis.
+- Created KPI reports and business insights.
+
+### AI Data Development — Snorkel AI
+**Project Experience**
+
+- Worked on AI data annotation.
+- Evaluated LLM responses.
+- Contributed to RLHF datasets.
+- Performed data quality checks.
+
+## Projects
+
+### SevaSetu — NGO & Donation Platform
+
+A project focused on improving transparency in donation tracking and campaign reporting for non-profit organizations.
+
+- Designed relational data structures for donor transactions and fund-distribution records.
+- Planned reporting workflows to track donation status and campaign milestones.
+- Focused on making fund utilization information easier for administrators and donors to review.
+
+### Retail Sales Analytics — Interactive Dashboard Demo
+
+An interactive dashboard embedded in the portfolio to demonstrate business intelligence reporting and filtering.
+
+- KPI summaries: revenue, orders, average order value, and target attainment.
+- Interactive filters for period, product category, and region.
+- Visual summaries for monthly revenue versus target, category performance, regional sales, and top products.
+- **Data note:** The dashboard uses illustrative demo data, not real business or customer data.
+
+### Additional Project Slot
+
+The website currently includes a placeholder card for a future data analysis / BI project. It is intentionally not described as a completed project.
+
+## Portfolio Website Features
+
+- Responsive layout for desktop and mobile screens.
+- Dedicated sections for About, Skills, Experience, Projects, Dashboard, Education, Resume, and Contact.
+- Filterable skills section.
+- Interactive retail sales dashboard with period, category, and region filters.
+- Resume PDF download and in-browser preview.
+- Contact links and inquiry form.
+
+## Education & Certifications
+
+- **BBA – Computer Application (BBA-CA)** — Vishwalata College of Arts, Commerce & Science (2023–2026; as listed on the portfolio).
+- **Higher Secondary Certificate (Commerce)** — New English School Taharabad (2021–2023).
+- **Core Java Certification**.
+- **Artificial Intelligence Foundation**.
+
+## Technology Stack
+
+- React 18
+- TypeScript
+- Tailwind CSS
+- Vite
+- Framer Motion
+- Lucide React
+- JavaScript
+- HTML5 & CSS3
+- Power BI
+- DAX
+- Microsoft Excel
+- Python
+- SQL
+- Deployment: Netlify
+
+## Run Locally
+
+### Prerequisites
+
+- Node.js and npm (for the Vite development server)
+
+### Steps
+
 ```bash
+# Clone the repository
+git clone https://github.com/borseharshal685-eng/Harshal-Borse-Portfolio.git
+
+# Move into the project folder
+cd Harshal-Borse-Portfolio
+
+# Install dependencies
+npm install
+
+# Start the development server
 npm run dev
 ```
-Open [http://localhost:3000/](http://localhost:3000/) (or `http://localhost:3001/`).
 
-### Quick Launch on Windows
-Double-click `run.bat` in the root folder.
+Open the local URL printed by Vite in your terminal.
 
-### Build for Production
+You can also open the root `index.html` directly in a browser, or use `run.bat` on Windows where available.
+
+### Production Build
+
 ```bash
 npm run build
 ```
-Optimized assets are emitted to the `dist/` directory, ready for Netlify or Vercel deployment.
+
+The Vite build output is generated in the `dist/` directory.
+
+## Resume
+
+Download my resume from the [Live Portfolio](https://harshal-borse-portfolio.netlify.app/) using the **Resume PDF** button.
+
+## Contact
+
+- Email: borseharsha1685@gmail.com
+- LinkedIn: https://www.linkedin.com/in/harshal-borse1809
+- GitHub: https://github.com/borseharshal685-eng
+- Location: Nashik, India
+- Portfolio: https://harshal-borse-portfolio.netlify.app/
+
+---
+
+<p align="center">
+  Built to present my work, skills, and learning journey in data analytics.
+</p>
