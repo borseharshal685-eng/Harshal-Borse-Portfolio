@@ -30,6 +30,7 @@ export interface ExperienceItem {
   location: string;
   type: string;
   responsibilities: string[];
+  technologies?: string[];
   keyHighlights: string[];
 }
 
@@ -116,7 +117,7 @@ export const PORTFOLIO_DATA = {
       targetNumber: 2,
       suffix: "",
       label: "Professional Experience",
-      sublabel: "NetLeap IT Solutions Internship & Snorkel AI Project",
+      sublabel: "Bits And Bytes Services Internship & Snorkel AI Project",
     },
     {
       id: "stat-quality",
@@ -243,11 +244,11 @@ export const PORTFOLIO_DATA = {
 
   experience: [
     {
-      id: "netleap-it",
-      organization: "NetLeap IT Solutions",
+      id: "bits-and-bytes",
+      organization: "Bits And Bytes Services (OPC) Pvt. Ltd. Nashik",
       role: "Data Analytics Intern",
       duration: "Jun 2026 – Dec 2026",
-      location: "",
+      location: "Nashik, India",
       type: "Internship",
       responsibilities: [
         "Performed EDA, data cleaning and transformation to prepare structured datasets for business analysis.",
@@ -255,13 +256,20 @@ export const PORTFOLIO_DATA = {
         "Queried and analyzed data with SQL and Excel, presenting findings to support business performance reviews.",
         "Delivered workforce, sales performance and profitability analytics projects that surfaced actionable insights.",
       ],
-      keyHighlights: [
-        "EDA",
-        "Data Cleaning",
+      technologies: [
         "Power BI",
         "SQL",
-        "Excel",
+        "Python (Pandas, NumPy)",
+        "Microsoft Excel",
+        "DAX",
+        "EDA",
+      ],
+      keyHighlights: [
+        "Workforce Analytics",
+        "Sales Performance",
+        "Profitability Analytics",
         "KPI Reporting",
+        "Data Cleaning & Transformation",
       ],
     },
     {
@@ -276,11 +284,18 @@ export const PORTFOLIO_DATA = {
         "Evaluated large language model (LLM) responses and contributed to RLHF datasets that improve model quality.",
         "Ran data quality checks to keep annotations accurate and consistent across evaluation workflows.",
       ],
-      keyHighlights: [
+      technologies: [
         "Data Annotation",
         "RLHF",
         "LLM Evaluation",
+        "Dataset Preparation",
         "Data Quality Checks",
+      ],
+      keyHighlights: [
+        "AI Training Data",
+        "RLHF Datasets",
+        "LLM Quality Evaluation",
+        "Annotation Consistency",
       ],
     },
   ] as ExperienceItem[],

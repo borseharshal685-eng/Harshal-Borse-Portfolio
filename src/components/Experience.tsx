@@ -30,7 +30,7 @@ export const Experience: React.FC = () => {
             Professional Experience
           </h2>
           <p className="text-slate-400 text-sm sm:text-base">
-            Data analytics internship and AI data development project work.
+            Verified internship experience in business data analytics and project experience in AI data development.
           </p>
         </div>
 
@@ -101,6 +101,25 @@ export const Experience: React.FC = () => {
                       </li>
                     ))}
                   </ul>
+
+                  {exp.technologies && exp.technologies.length > 0 && (
+                    <div className="pt-3 space-y-2">
+                      <h5 className="text-[11px] uppercase font-mono tracking-wider text-slate-400 flex items-center gap-1.5">
+                        <Layers className="w-3.5 h-3.5 text-indigo-400" />
+                        <span>Tools &amp; Technologies</span>
+                      </h5>
+                      <div className="flex flex-wrap gap-2">
+                        {exp.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-1 rounded-lg text-xs font-mono bg-sky-500/10 text-sky-300 border border-sky-500/25"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Key Work / Milestone Badges */}

@@ -193,7 +193,7 @@ export const Hero: React.FC = () => {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-mono text-slate-400">EXPERIENCE</span>
-                    <span className="text-xs font-mono text-emerald-400 font-semibold">NetLeap IT / Snorkel AI</span>
+                    <span className="text-xs font-mono text-emerald-400 font-semibold">Bits And Bytes / Snorkel AI</span>
                   </div>
                 </div>
 

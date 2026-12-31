@@ -2,8 +2,8 @@
 
 <p align="center">
   <a href="https://harshal-borse-portfolio.netlify.app/">View Live Portfolio</a> ·
-  <a href="https://www.linkedin.com/in/harshalborse-2766263b0/">LinkedIn</a> ·
-  <a href="https://github.com/harshalborse">GitHub</a>
+  <a href="https://www.linkedin.com/in/harshal-borse1809">LinkedIn</a> ·
+  <a href="https://github.com/borseharshal685-eng">GitHub</a>
 </p>
 
 A responsive personal portfolio showcasing my background in **data analysis, business intelligence, data quality, and AI dataset evaluation**. The website brings together my skills, professional experience, selected project work, an interactive retail analytics dashboard, education, resume, and contact information.
@@ -35,7 +35,7 @@ I am interested in **Data Analyst, Business Intelligence, and AI data evaluation
 
 ## Professional Experience
 
-### Data Analytics Intern — NetLeap IT Solutions
+### Data Analytics Intern — Bits And Bytes Services (OPC) Pvt. Ltd. Nashik
 **June 2026 – December 2026**
 
 - Performed Exploratory Data Analysis (EDA).

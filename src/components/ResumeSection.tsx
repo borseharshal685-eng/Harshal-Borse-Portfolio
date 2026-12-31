@@ -89,7 +89,7 @@ export const ResumeSection: React.FC = () => {
 
               <div className="flex items-center justify-center lg:justify-start gap-2 text-xs font-mono text-slate-400 pt-1">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Harshal_Borse_Resume.pdf • PDF Format • 60 KB • 1 Page</span>
+                <span>Harshal_Borse_Resume.pdf • ATS-Friendly PDF • 95 KB • 1 Page</span>
               </div>
             </div>
 
@@ -110,7 +110,7 @@ export const ResumeSection: React.FC = () => {
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                 </div>
-                <span className="text-[10px] font-mono text-slate-400">PDF • 60 KB</span>
+                <span className="text-[10px] font-mono text-slate-400">PDF • 95 KB</span>
               </div>
 
               <div className="space-y-2.5 py-3 text-left">
@@ -120,7 +120,7 @@ export const ResumeSection: React.FC = () => {
                 </div>
                 <div className="p-2 rounded-lg bg-[#0B1020] border border-slate-800 space-y-0.5">
                   <div className="text-[9px] font-mono text-emerald-400 font-semibold">Data Analytics Intern</div>
-                  <div className="text-[8px] text-slate-400">NetLeap IT Solutions • Jun – Dec 2026</div>
+                  <div className="text-[8px] text-slate-400">Bits And Bytes Services • Jun – Dec 2026</div>
                 </div>
                 <div className="p-2 rounded-lg bg-[#0B1020] border border-slate-800 space-y-0.5">
                   <div className="text-[9px] font-mono text-indigo-400 font-semibold">AI Data Development (Project)</div>
